@@ -1,0 +1,2578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pearl Tea — Brown Sugar Pearls, Shaken to Order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'BSD';
+      src: local('Big Shoulders Display ExtraBold'), local('Big Shoulders Display Black');
+      font-weight: 800 900;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'DMM';
+      src: local('DM Mono Regular'), local('DM Mono');
+      font-weight: 400;
+      font-display: block;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: #1B0B04;
+      color: #D9A066;
+      overscroll-behavior: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html.locked { overflow: hidden; height: 100dvh; }
+    #gl {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      display: block;
+      z-index: 1;
+      touch-action: pan-y;
+    }
+    #spacer {
+      width: 1px;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    #bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      background: #D9A066;
+      color: #1B0B04;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(-101%);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: auto;
+      user-select: none;
+    }
+    #bar.visible { transform: translateY(0); }
+    .tagline {
+      font-family: 'DM Mono', 'DMM', monospace;
+      font-weight: 400;
+      color: #1B0B04;
+      letter-spacing: clamp(0.02em, 1vw, 0.12em);
+      white-space: nowrap;
+      text-align: center;
+    }
+    .bar-icon-left, .bar-icon-right {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 6;
+      background: #D9A066;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.35s ease;
+      pointer-events: auto;
+      user-select: none;
+    }
+    #loader.fade { opacity: 0; pointer-events: none; }
+    #loader-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-wrap {
+      position: relative;
+      width: min(34vmin, 210px);
+      height: min(34vmin, 210px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-svg {
+      width: 100%;
+      height: 100%;
+      animation: spinRing 6s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ring-svg { animation: none; }
+    }
+    @keyframes spinRing {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .ring-text {
+      font-family: 'Big Shoulders Display', 'BSD', sans-serif;
+      font-weight: 900;
+      font-size: 30px;
+      fill: #1B0B04;
+    }
+    #load-pct {
+      position: absolute;
+      font-family: 'Big Shoulders Display', 'BSD', sans-serif;
+      font-weight: 900;
+      font-size: min(6vmin, 38px);
+      color: #1B0B04;
+      line-height: 1;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <h1 class="sr-only">Pearl Tea — click the straw or press Enter to punch the seal, then scroll.</h1>
+  <canvas id="gl"></canvas>
+  <div id="spacer"></div>
+
+  <header id="bar">
+    <div class="bar-icon-left" id="bar-left">
+      <svg width="16" height="16" viewBox="-10 -10 20 20" aria-hidden="true">
+        <path d="M0,-9 C1.08,-2.7 2.7,-1.08 9,0 C2.7,1.08 1.08,2.7 0,9 C-1.08,2.7 -2.7,1.08 -9,0 C-2.7,-1.08 -1.08,-2.7 0,-9 Z" fill="#AF97CB" />
+      </svg>
+    </div>
+    <span class="tagline" id="bar-tagline">BROWN SUGAR PEARLS, SHAKEN TO ORDER</span>
+    <div class="bar-icon-right" id="bar-right">
+      <svg width="16" height="16" viewBox="-10 -10 20 20" aria-hidden="true">
+        <path d="M0,-9 C1.08,-2.7 2.7,-1.08 9,0 C2.7,1.08 1.08,2.7 0,9 C-1.08,2.7 -2.7,1.08 -9,0 C-2.7,-1.08 -1.08,-2.7 0,-9 Z" fill="#AF97CB" />
+      </svg>
+      <svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true">
+        <rect x="0" y="5" width="3" height="9" rx="1.5" fill="#AF97CB" />
+        <rect x="6" y="1" width="3" height="13" rx="1.5" fill="#AF97CB" />
+        <rect x="12" y="3" width="3" height="11" rx="1.5" fill="#AF97CB" />
+        <rect x="18" y="6" width="3" height="8" rx="1.5" fill="#AF97CB" />
+      </svg>
+    </div>
+  </header>
+
+  <div id="loader">
+    <div id="loader-top">
+      <span class="tagline" id="loader-tagline">BROWN SUGAR PEARLS, SHAKEN TO ORDER</span>
+    </div>
+    <div class="ring-wrap">
+      <svg class="ring-svg" viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <path id="ringPath" d="M 100,100 m -74,0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0" />
+        </defs>
+        <text class="ring-text">
+          <textPath href="#ringPath" textLength="462" lengthAdjust="spacing">BREWING UP YOUR BOBA TIME ✦ </textPath>
+        </text>
+      </svg>
+      <div id="load-pct">0%</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const CUP_GLB_URL = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261129_065109_ea3a33b2-fe61-4db6-8642-0ed9739c1b04.glb';
+    const TOPPINGS_URL = 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261129_065007_1c3bc078-2a1e-4ce0-9b22-bd0d2de8d254.png&w=1024&q=85';
+    const TOPPINGS_FALLBACK_URL = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261129_065007_1c3bc078-2a1e-4ce0-9b22-bd0d2de8d254.png';
+
+    const COLORS = {
+      stage: 0x1B0B04,
+      ink: 0xD9A066,
+      lilac: 0xAF97CB,
+      cream: 0xF2E6D5,
+      pearl: 0x2A1208,
+      sec2Text: 0x3A1608,
+      sec2Ghost: 0xC58C55,
+      sec3Fill: 0x4B2A6E,
+      lidPrint: '#C9894A',
+      straw: 0xC98A4E,
+      strawInner: 0x6B3812,
+      hole: 0x5A2C10,
+    };
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isPhone = () => window.matchMedia('(pointer: coarse)').matches && Math.min(window.innerWidth, window.innerHeight) < 600;
+
+    // Math helpers
+    const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const range = (v, a, b, c, d, cl = false) => {
+      const t = (v - a) / (b - a || 1);
+      const r = c + (d - c) * t;
+      return cl ? (c < d ? clamp(r, c, d) : clamp(r, d, c)) : r;
+    };
+    const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t), 3);
+    const easeOutQuart = (t) => 1 - Math.pow(1 - clamp(t), 4);
+    const easeInOutExpo = (t) => {
+      t = clamp(t);
+      if (t === 0 || t === 1) return t;
+      return t < 0.5 ? Math.pow(2, 20 * t - 10) / 2 : (2 - Math.pow(2, -20 * t + 10)) / 2;
+    };
+    const easeOutBack = (t) => {
+      t = clamp(t);
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    };
+    const easeOutBounce = (x) => {
+      x = clamp(x);
+      const n1 = 7.5625, d1 = 2.75;
+      if (x < 1 / d1) return n1 * x * x;
+      if (x < 2 / d1) return n1 * (x -= 1.5 / d1) * x + 0.75;
+      if (x < 2.5 / d1) return n1 * (x -= 2.25 / d1) * x + 0.9375;
+      return n1 * (x -= 2.625 / d1) * x + 0.984375;
+    };
+    function cubicBezier(x1, y1, x2, y2) {
+      return (t) => {
+        t = clamp(t);
+        let u = t;
+        for (let i = 0; i < 6; i++) {
+          const x = 3 * (1 - u) * (1 - u) * u * x1 + 3 * (1 - u) * u * u * x2 + u * u * u - t;
+          const dx = 3 * (1 - u) * (1 - u) * x1 + 6 * (1 - u) * u * (x2 - x1) + 3 * u * u * (1 - x2);
+          if (Math.abs(dx) < 1e-5) break;
+          u = clamp(u - x / dx);
+        }
+        return 3 * (1 - u) * (1 - u) * u * y1 + 3 * (1 - u) * u * u * y2 + u * u * u;
+      };
+    }
+
+    // Simple 2D simplex-like noise for JS
+    const hash2 = (x, y) => {
+      const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+      return s - Math.floor(s);
+    };
+    const noise2 = (x, y) => {
+      const ix = Math.floor(x), iy = Math.floor(y);
+      const fx = x - ix, fy = y - iy;
+      const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+      return lerp(
+        lerp(hash2(ix, iy), hash2(ix + 1, iy), ux),
+        lerp(hash2(ix, iy + 1), hash2(ix + 1, iy + 1), ux),
+        uy
+      );
+    };
+
+    // GLSL snippets
+    const NOISE_GLSL = `
+      float hash21(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+      vec2 hash22(vec2 p) {
+        vec3 p3 = fract(vec3(p.xyx) * vec3(.1031, .1030, .0973));
+        p3 += dot(p3, p3.yzx + 33.33);
+        return fract((p3.xx + p3.yz) * p3.zy);
+      }
+      float simplexNoise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        float a = hash21(i);
+        float b = hash21(i + vec2(1.0, 0.0));
+        float c = hash21(i + vec2(0.0, 1.0));
+        float d = hash21(i + vec2(1.0, 1.0));
+        return mix(mix(a, b, u.x), mix(c, d, u.x), u.y) * 2.0 - 1.0;
+      }
+      float crange(float v, float a, float b, float c, float d) {
+        return clamp(c + (d - c) * ((v - a) / max(0.0001, b - a)), min(c, d), max(c, d));
+      }
+      float aastep(float threshold, float value) {
+        float afwidth = length(vec2(dFdx(value), dFdy(value))) * 0.70710678118654757;
+        return smoothstep(threshold - afwidth, threshold + afwidth, value);
+      }
+    `;
+
+    // DOM refs
+    const canvas = document.getElementById('gl');
+    const spacer = document.getElementById('spacer');
+    const bar = document.getElementById('bar');
+    const barLeft = document.getElementById('bar-left');
+    const barRight = document.getElementById('bar-right');
+    const barTagline = document.getElementById('bar-tagline');
+    const loader = document.getElementById('loader');
+    const loaderTop = document.getElementById('loader-top');
+    const loaderTagline = document.getElementById('loader-tagline');
+    const loadPctEl = document.getElementById('load-pct');
+
+    // Renderer
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+    renderer.toneMapping = THREE.NoToneMapping;
+
+    let W = window.innerWidth;
+    let H = window.innerHeight;
+    renderer.setSize(W, H, false);
+
+    function createRT(w, h, linear = true) {
+      return new THREE.WebGLRenderTarget(Math.max(1, Math.floor(w)), Math.max(1, Math.floor(h)), {
+        type: THREE.HalfFloatType,
+        minFilter: linear ? THREE.LinearFilter : THREE.NearestFilter,
+        magFilter: linear ? THREE.LinearFilter : THREE.NearestFilter,
+        depthBuffer: true,
+        stencilBuffer: false,
+      });
+    }
+
+    let rtHero = createRT(W, H);
+    let rtSec2 = createRT(W, H);
+    let rtSec3 = createRT(W, H);
+    let rtLiq = createRT(W * 0.3, H * 0.3);
+    let rtBlur = createRT(W * 0.3, H * 0.3);
+    let rtPearls = createRT(W * 0.5, H * 0.5);
+    let rtTrailA = createRT(160, Math.max(90, Math.round(160 * (H / W))));
+    let rtTrailB = createRT(160, Math.max(90, Math.round(160 * (H / W))));
+
+    // Layout & responsive frame
+    function getLayout() {
+      const portrait = W / H < 0.82;
+      const s = portrait ? Math.min(W / 390, H / 844) : Math.min(W / 1440, H / 900);
+      const mapPt = (x, y) => {
+        if (portrait) {
+          const ox = (W - 390 * s) * 0.5;
+          const oy = (H - 844 * s) * 0.5;
+          return [ox + x * s, oy + y * s];
+        }
+        let px;
+        if (x < 360) px = x * s;
+        else if (x > 1080) px = W - (1440 - x) * s;
+        else px = W * 0.5 + (x - 720) * s;
+        let py;
+        if (y < 180) py = y * s;
+        else if (y > 720) py = H - (900 - y) * s;
+        else py = H * 0.5 + (y - 450) * s;
+        return [px, py];
+      };
+      return { portrait, s, mapPt };
+    }
+
+    function updateChrome() {
+      const s = Math.min(W / 1440, H / 900);
+      const barH = Math.max(34, 50 * s);
+      const edge = Math.max(16, 46 * s);
+      const fontSz = Math.max(11, 15 * s);
+      bar.style.height = barH + 'px';
+      loaderTop.style.height = barH + 'px';
+      barLeft.style.left = edge + 'px';
+      barRight.style.right = edge + 'px';
+      barTagline.style.fontSize = fontSz + 'px';
+      loaderTagline.style.fontSize = fontSz + 'px';
+    }
+
+    // Section heights
+    function getSections() {
+      const phone = isPhone();
+      const h1 = 1.3 * 1.05 * H;
+      const h2 = (phone ? 1.8 : 5.8) * 1.05 * H;
+      const h3 = 4.5 * 1.05 * H;
+      return [
+        { start: 0, height: h1 },
+        { start: h1, height: h2 },
+        { start: h1 + h2, height: h3 },
+      ];
+    }
+    function updateSpacer() {
+      const secs = getSections();
+      const total = secs[0].height + secs[1].height + secs[2].height;
+      spacer.style.height = Math.ceil(total) + 'px';
+    }
+
+    // Canvas drawing helpers (with sRGB textures)
+    function makeTex(w, h, drawFn) {
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d');
+      drawFn(ctx, w, h);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.needsUpdate = true;
+      return { tex, canvas: c, ctx };
+    }
+
+    function drawSparkle(ctx, x, y, r, color, strokeOnly = false, lw = 2) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.beginPath();
+      ctx.moveTo(0, -r);
+      ctx.bezierCurveTo(0.12 * r, -0.3 * r, 0.3 * r, -0.12 * r, r, 0);
+      ctx.bezierCurveTo(0.3 * r, 0.12 * r, 0.12 * r, 0.3 * r, 0, r);
+      ctx.bezierCurveTo(-0.12 * r, 0.3 * r, -0.3 * r, 0.12 * r, -r, 0);
+      ctx.bezierCurveTo(-0.3 * r, -0.12 * r, -0.12 * r, -0.3 * r, 0, -r);
+      ctx.closePath();
+      if (strokeOnly) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lw;
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawStarburst(ctx, cx, cy, r, color) {
+      const spikes = 24;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.beginPath();
+      for (let i = 0; i < spikes * 2; i++) {
+        const ang = (i * Math.PI) / spikes;
+        const rad = i % 2 === 0 ? r : r * 0.8;
+        const px = Math.cos(ang) * rad;
+        const py = Math.sin(ang) * rad;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function catmullRomPoints(pts, samples = 220) {
+      const out = [];
+      for (let i = 0; i < samples; i++) {
+        const t = (i / (samples - 1)) * (pts.length - 1);
+        const idx = Math.min(pts.length - 2, Math.floor(t));
+        const lt = t - idx;
+        const p0 = pts[Math.max(0, idx - 1)];
+        const p1 = pts[idx];
+        const p2 = pts[idx + 1];
+        const p3 = pts[Math.min(pts.length - 1, idx + 2)];
+        const lt2 = lt * lt, lt3 = lt2 * lt;
+        const x = 0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * lt + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * lt2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * lt3);
+        const y = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * lt + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * lt2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * lt3);
+        out.push([x, y]);
+      }
+      return out;
+    }
+
+    // Glyph texture builder (red = fill, green = stroke)
+    function makeGlyphMesh(ch, fontSpec, capPx, shaderMat) {
+      const size = 256;
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext('2d');
+      ctx.font = fontSpec;
+      const m = ctx.measureText(ch);
+      const adv = Math.max(10, m.width);
+      const scale = (size * 0.72) / 140;
+
+      // Render to offscreen to combine R = fill, G = stroke
+      const cFill = document.createElement('canvas');
+      cFill.width = size; cFill.height = size;
+      const cf = cFill.getContext('2d');
+      cf.font = fontSpec;
+      cf.textAlign = 'center';
+      cf.textBaseline = 'alphabetic';
+      cf.fillStyle = '#ffffff';
+      cf.fillText(ch, size * 0.5, size * 0.78);
+
+      const cStroke = document.createElement('canvas');
+      cStroke.width = size; cStroke.height = size;
+      const cs = cStroke.getContext('2d');
+      cs.font = fontSpec;
+      cs.textAlign = 'center';
+      cs.textBaseline = 'alphabetic';
+      cs.strokeStyle = '#ffffff';
+      cs.lineWidth = Math.max(2, 140 * 0.035);
+      cs.lineJoin = 'round';
+      cs.strokeText(ch, size * 0.5, size * 0.78);
+
+      const dF = cf.getImageData(0, 0, size, size).data;
+      const dS = cs.getImageData(0, 0, size, size).data;
+      const out = ctx.createImageData(size, size);
+      for (let i = 0; i < dF.length; i += 4) {
+        out.data[i] = dF[i];
+        out.data[i + 1] = dS[i];
+        out.data[i + 2] = 0;
+        out.data[i + 3] = Math.max(dF[i], dS[i]);
+      }
+      ctx.putImageData(out, 0, 0);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.needsUpdate = true;
+
+      const mat = shaderMat.clone();
+      mat.uniforms.uTex.value = tex;
+      const quadW = (size / (140 * 0.72)) * capPx;
+      const quadH = quadW;
+      const geo = new THREE.PlaneGeometry(quadW, quadH);
+      const mesh = new THREE.Mesh(geo, mat);
+      const advWorld = (adv / 140) * capPx;
+      return { mesh, adv: advWorld, quadW, quadH };
+    }
+
+    // State
+    let glbLoaded = false;
+    let toppingsLoaded = false;
+    let glbProgress = 0;
+    let displayPct = 0;
+    let introStarted = false;
+    let introStartMs = 0;
+    let sealOpened = false;
+    let sealOpenMs = 0;
+    let pourStarted = false;
+    let pourStartMs = 0;
+    let pullProgress = 0;
+    let isDraggingDown = false;
+    let pointerDownY = 0;
+    let pointerDownX = 0;
+    let pointerDownMs = 0;
+    let tiltX = 0, tiltY = 0;
+    let targetTiltX = 0, targetTiltY = 0;
+    let prevPointerUV = new THREE.Vector2(0.5, 0.5);
+    let pointerUV = new THREE.Vector2(0.5, 0.5);
+    let pointerMoved = false;
+    let smoothPos = 0;
+    let prevSmoothPos = 0;
+    let scrollVelocity = 0;
+    let lastTime = performance.now();
+    let jiggleTimer = 0;
+    let eyeBounceTimer = 3.8;
+    let eyeBounceState = 0; // 0 idle, 1 up, 2 down
+    let eyeBounceElapsed = 0;
+    let scribbleElapsed = 0;
+    let lastScrollYForToppings = 0;
+    let frameCount = 0;
+
+    // 3D Cup Scene
+    const cupScene = new THREE.Scene();
+    const cupCam = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
+    cupCam.position.set(0, 0, 6);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    cupScene.environment = envTex;
+    cupScene.environmentIntensity = 0.55;
+
+    cupScene.add(new THREE.HemisphereLight(0xFFF4E6, 0x3A2010, 0.55));
+    const dir1 = new THREE.DirectionalLight(0xFFFFFF, 1.1);
+    dir1.position.set(-3, 4, 6);
+    cupScene.add(dir1);
+    const dir2 = new THREE.DirectionalLight(0xFFD7A8, 0.6);
+    dir2.position.set(4, -2, 3);
+    cupScene.add(dir2);
+
+    const cupWrapper = new THREE.Group();
+    const cupGroup = new THREE.Group();
+    const cupPivot = new THREE.Group();
+    cupPivot.rotation.x = Math.PI * 0.5;
+    cupGroup.add(cupPivot);
+    cupWrapper.add(cupGroup);
+    cupScene.add(cupWrapper);
+
+    let lidR = 1;
+    let strawLength = 1.3;
+    let strawGroup = null;
+    let holeMesh = null;
+    let holeWorldAnchor = new THREE.Object3D();
+    cupPivot.add(holeWorldAnchor);
+
+    function buildLidDecal(radius) {
+      const { tex } = makeTex(1024, 1024, (ctx, w, h) => {
+        ctx.fillStyle = '#F2E6D5';
+        ctx.fillRect(0, 0, w, h);
+        const cx = w * 0.5, cy = h * 0.5, r = w * 0.5;
+        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        grad.addColorStop(0, 'rgba(255,255,255,0.12)');
+        grad.addColorStop(0.55, 'rgba(255,255,255,0)');
+        grad.addColorStop(1, 'rgba(90,44,16,0.18)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 0.94, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(201,137,74,0.3)';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        const marks = [
+          [-0.02, -0.33, 'sparkle', 0.085],
+          [0.25, -0.24, 'dots', 0.07],
+          [-0.33, -0.12, 'outlined', 0.075],
+          [0.05, -0.05, 'sparkle', 0.06],
+          [0.3, 0.08, 'sparkle', 0.075],
+          [-0.15, 0.12, 'dots', 0.075],
+          [0.12, 0.26, 'sparkle', 0.07],
+          [-0.33, 0.25, 'sparkle', 0.07],
+          [0.33, -0.02, 'outlined', 0.06],
+          [-0.05, 0.38, 'dots', 0.06],
+          [-0.2, -0.3, 'dots', 0.055],
+          [0.18, -0.4, 'outlined', 0.05],
+        ];
+        for (const [mx, my, kind, sz] of marks) {
+          const px = cx + mx * w;
+          const py = cy + my * h;
+          const R = sz * w * 0.5;
+          if (kind === 'dots') {
+            ctx.fillStyle = '#C9894A';
+            for (const [dx, dy] of [[-0.45, 0.3], [0.45, 0.3], [0, -0.4]]) {
+              ctx.beginPath();
+              ctx.arc(px + dx * R, py + dy * R, 0.42 * R, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          } else if (kind === 'outlined') {
+            drawSparkle(ctx, px, py, R, '#C9894A', true, 3);
+          } else {
+            drawSparkle(ctx, px, py, R, '#C9894A', false);
+          }
+        }
+      });
+
+      const geo = new THREE.CircleGeometry(radius * 0.965, 64);
+      geo.rotateX(-Math.PI * 0.5);
+      const mat = new THREE.MeshStandardMaterial({
+        map: tex,
+        roughness: 0.55,
+        metalness: 0,
+        envMapIntensity: 0.35,
+        color: new THREE.Color(0.86, 0.84, 0.8),
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.y = 0.004;
+      return mesh;
+    }
+
+    function buildStraw(rLid) {
+      const sR = 0.113 * rLid;
+      const sLen = 1.3 * rLid;
+      strawLength = sLen;
+      const axis = new THREE.Group();
+      axis.rotation.y = 0.2 * Math.PI;
+
+      const straw = new THREE.Group();
+      const cylGeo = new THREE.CylinderGeometry(sR, sR, sLen, 32, 1, true);
+      cylGeo.translate(0, sLen * 0.5, 0);
+      const cylMat = new THREE.MeshPhysicalMaterial({
+        color: COLORS.straw,
+        roughness: 0.3,
+        metalness: 0,
+        clearcoat: 0.6,
+        side: THREE.DoubleSide,
+      });
+      straw.add(new THREE.Mesh(cylGeo, cylMat));
+
+      const innerGeo = new THREE.CircleGeometry(sR * 0.92, 24);
+      innerGeo.rotateX(-Math.PI * 0.5);
+      const innerMesh = new THREE.Mesh(innerGeo, new THREE.MeshBasicMaterial({ color: COLORS.strawInner }));
+      innerMesh.position.y = sLen - 0.002;
+      straw.add(innerMesh);
+
+      const lipGeo = new THREE.TorusGeometry(sR, sR * 0.08, 12, 32);
+      lipGeo.rotateX(Math.PI * 0.5);
+      const lipMesh = new THREE.Mesh(lipGeo, cylMat);
+      lipMesh.position.y = sLen;
+      straw.add(lipMesh);
+
+      straw.rotation.z = THREE.MathUtils.degToRad(-80);
+      axis.add(straw);
+      return { axis, straw };
+    }
+
+    // Load 3D Cup GLB
+    const gltfLoader = new GLTFLoader();
+    gltfLoader.load(
+      CUP_GLB_URL,
+      (gltf) => {
+        const model = gltf.scene;
+        const box = new THREE.Box3().setFromObject(model);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+
+        model.position.x -= center.x;
+        model.position.z -= center.z;
+        model.position.y -= box.max.y;
+
+        model.traverse((obj) => {
+          if (obj.isMesh && obj.material) {
+            obj.material.roughness = 0.32;
+            obj.material.metalness = 0;
+            obj.material.envMapIntensity = 0.9;
+            obj.material.needsUpdate = true;
+          }
+        });
+
+        lidR = Math.max(size.x, size.z) * 0.5 * 0.985;
+        cupPivot.add(model);
+        cupPivot.add(buildLidDecal(lidR));
+
+        const holeGeo = new THREE.CircleGeometry(0.16 * lidR, 32);
+        holeGeo.rotateX(-Math.PI * 0.5);
+        holeMesh = new THREE.Mesh(holeGeo, new THREE.MeshBasicMaterial({ color: COLORS.hole }));
+        holeMesh.position.y = 0.006;
+        holeMesh.scale.setScalar(0);
+        cupPivot.add(holeMesh);
+
+        const st = buildStraw(lidR);
+        strawGroup = st.straw;
+        cupPivot.add(st.axis);
+
+        glbProgress = 1;
+        glbLoaded = true;
+        checkAssetsReady();
+      },
+      (xhr) => {
+        if (xhr.total > 0) glbProgress = Math.min(0.99, xhr.loaded / xhr.total);
+      },
+      (err) => {
+        console.warn('GLB fallback triggered:', err);
+        glbProgress = 1;
+        glbLoaded = true;
+        checkAssetsReady();
+      }
+    );
+
+    // Load Toppings Sprite Sheet
+    let toppingsTex = null;
+    const imgTop = new Image();
+    imgTop.crossOrigin = 'anonymous';
+    imgTop.onload = () => {
+      toppingsTex = new THREE.Texture(imgTop);
+      toppingsTex.colorSpace = THREE.SRGBColorSpace;
+      toppingsTex.needsUpdate = true;
+      toppingsLoaded = true;
+      checkAssetsReady();
+    };
+    imgTop.onerror = () => {
+      if (imgTop.src !== TOPPINGS_FALLBACK_URL) {
+        imgTop.src = TOPPINGS_FALLBACK_URL;
+      } else {
+        toppingsLoaded = true;
+        checkAssetsReady();
+      }
+    };
+    imgTop.src = TOPPINGS_URL;
+
+    function checkAssetsReady() {
+      if (glbLoaded && toppingsLoaded && !introStarted) {
+        setTimeout(() => {
+          loader.classList.add('fade');
+          introStarted = true;
+          introStartMs = performance.now();
+          if (reducedMotion) {
+            bar.classList.add('visible');
+          }
+        }, 700);
+      }
+    }
+
+    // Lock scroll initially
+    document.documentElement.classList.add('locked');
+
+    // Hero 2D Scene (screen-space ortho camera: 0..W, 0..H with Y down -> use top=0, bottom=H or flip)
+    // We use ortho: left=0, right=W, top=0, bottom=H, near=-10, far=10, and place quads at (x, y)
+    const heroScene = new THREE.Scene();
+    const heroCam = new THREE.OrthographicCamera(0, W, 0, H, -100, 100);
+    const stickerLayer = new THREE.Group();
+    const titleLayer = new THREE.Group();
+    heroScene.add(stickerLayer);
+    heroScene.add(titleLayer);
+
+    // Build Hero Elements
+    let heroObjects = {};
+    let driftingIcons = [];
+
+    // Custom shader for title letters (red = fill, green = stroke, reveal + cursor trail)
+    const titleLetterBaseMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: {
+        uTex: { value: null },
+        uTrail: { value: null },
+        uColor: { value: new THREE.Color(COLORS.ink) },
+        uRes: { value: new THREE.Vector2(W, H) },
+        uA: { value: 1 },
+        uB: { value: 1 },
+        uLi: { value: 1 },
+        uPad: { value: 1.4 },
+        uCap: { value: 233 },
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        varying vec2 vLocal;
+        uniform float uA, uB, uLi, uPad, uCap;
+        float rangeTransition(float t, float x, float pad) {
+          float tr = mix(-pad, 1.0 + pad, t);
+          return clamp((x - (tr + pad)) / (-2.0 * pad), 0.0, 1.0);
+        }
+        void main() {
+          vUv = uv;
+          vec3 p = position;
+          float rtA = rangeTransition(uA, uLi, 1.4);
+          float rtB = rangeTransition(uB, uLi, 1.2);
+          p.y -= (1.0 - rtA) * 1.2 * uCap;
+          p.y += 0.3 * uA * uCap;
+          p.y -= rtB * 0.3 * uCap;
+          vLocal = p.xy;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+        }
+      `,
+      fragmentShader: `
+        varying vec2 vUv;
+        varying vec2 vLocal;
+        uniform sampler2D uTex;
+        uniform sampler2D uTrail;
+        uniform vec3 uColor;
+        uniform vec2 uRes;
+        uniform float uCap;
+        void main() {
+          if (vLocal.y < -1.06 * uCap) discard;
+          vec4 g = texture2D(uTex, vUv);
+          float fill = g.r;
+          float stroke = g.g;
+          vec2 suv = gl_FragCoord.xy / uRes;
+          float trail = texture2D(uTrail, suv).g;
+          float alpha = fill * (1.0 - smoothstep(0.9, 1.0, trail - stroke))
+                      + (smoothstep(0.99, 1.0, trail) - smoothstep(0.79, 0.8, trail)) * fill;
+          alpha = clamp(alpha, 0.0, 1.0);
+          if (alpha < 0.01) discard;
+          gl_FragColor = vec4(uColor, alpha);
+        }
+      `,
+    });
+
+    function buildTitleWord(word, capPx, targetLength) {
+      const group = new THREE.Group();
+      const fontSpec = `900 140px "Big Shoulders Display", "BSD", sans-serif`;
+      const chars = [];
+      let totalW = 0;
+      for (let i = 0; i < word.length; i++) {
+        const item = makeGlyphMesh(word[i], fontSpec, capPx, titleLetterBaseMat);
+        chars.push(item);
+        totalW += item.adv;
+      }
+      const scaleX = Math.min(1, targetLength / Math.max(1, totalW));
+      let cursor = -totalW * scaleX * 0.5;
+      chars.forEach((item, idx) => {
+        item.mesh.position.x = cursor + item.adv * scaleX * 0.5;
+        item.mesh.scale.x = scaleX;
+        item.mesh.material.uniforms.uLi.value = (idx + 1) / word.length;
+        item.mesh.material.uniforms.uCap.value = capPx;
+        cursor += item.adv * scaleX;
+        group.add(item.mesh);
+      });
+      return { group, chars, length: totalW * scaleX };
+    }
+
+    function makeSimpleSprite(w, h, drawFn) {
+      const { tex, canvas: c, ctx } = makeTex(Math.max(64, Math.round(w * 2)), Math.max(64, Math.round(h * 2)), (cx, cw, ch) => {
+        cx.scale(cw / w, ch / h);
+        drawFn(cx, w, h);
+      });
+      const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false });
+      const geo = new THREE.PlaneGeometry(w, h);
+      const mesh = new THREE.Mesh(geo, mat);
+      return { mesh, tex, canvas: c, ctx, mat };
+    }
+
+    function buildHeroScene() {
+      stickerLayer.clear();
+      titleLayer.clear();
+      driftingIcons = [];
+      const { portrait, s, mapPt } = getLayout();
+
+      // Cup screen position & diameter
+      const [cupX, cupY] = portrait ? mapPt(195, 398) : mapPt(718, 388);
+      const cupD = (portrait ? 250 : 398) * s;
+
+      // Titles: PEARL & TEA
+      let pearlWord, teaWord;
+      if (!portrait) {
+        pearlWord = buildTitleWord('PEARL', 233 * s, 542 * s);
+        const [px, py] = mapPt(151, 401);
+        pearlWord.group.position.set(px, py, 0);
+        pearlWord.group.rotation.z = Math.PI * 0.5; // reads bottom -> top
+
+        teaWord = buildTitleWord('TEA', 228 * s, 347 * s);
+        const [tx, ty] = mapPt(1301, 421);
+        teaWord.group.position.set(tx, ty, 0);
+        teaWord.group.rotation.z = -Math.PI * 0.5; // reads top -> bottom
+      } else {
+        pearlWord = buildTitleWord('PEARL', 152 * s, 350 * s);
+        const [px, py] = mapPt(195, 136);
+        pearlWord.group.position.set(px, py, 0);
+
+        teaWord = buildTitleWord('TEA', 130 * s, 192 * s);
+        const [tx, ty] = mapPt(274, 647);
+        teaWord.group.position.set(tx, ty, 0);
+      }
+      titleLayer.add(pearlWord.group);
+      titleLayer.add(teaWord.group);
+
+      // Starburst sticker (100% CHEWY)
+      const sbR = (portrait ? 46 : 90) * s;
+      const [sbX, sbY] = portrait ? mapPt(322, 262) : mapPt(430, 185);
+      const starburst = makeSimpleSprite(sbR * 2.2, sbR * 2.2, (ctx, w, h) => {
+        drawStarburst(ctx, w * 0.5, h * 0.5, sbR, '#D9A066');
+        ctx.fillStyle = '#1B0B04';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `900 ${0.46 * sbR}px "Big Shoulders Display", "BSD", sans-serif`;
+        ctx.fillText('100%', w * 0.5, h * 0.5 - 0.2 * sbR);
+        ctx.fillText('CHEWY', w * 0.5, h * 0.5 + 0.24 * sbR);
+      });
+      starburst.mesh.position.set(sbX, sbY, 1);
+      starburst.baseRot = THREE.MathUtils.degToRad(-8);
+      starburst.mesh.rotation.z = starburst.baseRot;
+      stickerLayer.add(starburst.mesh);
+
+      // Ring badge (desktop only)
+      let ringBadge = null;
+      if (!portrait) {
+        const rB = 88 * s;
+        const [rbX, rbY] = mapPt(1037, 208);
+        ringBadge = makeSimpleSprite(rB * 2.3, rB * 2.3, (ctx, w, h) => {
+          const cx = w * 0.5, cy = h * 0.5;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rB, 0, Math.PI * 2);
+          ctx.strokeStyle = '#D9A066';
+          ctx.lineWidth = 3.2 * s;
+          ctx.stroke();
+
+          ctx.fillStyle = '#D9A066';
+          for (const [dx, dy] of [[-0.13, 0.06], [0.13, 0.06], [0, -0.16]]) {
+            ctx.beginPath();
+            ctx.arc(cx + dx * rB, cy + dy * rB, 0.13 * rB, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          const str = 'BROWN SUGAR ✦ BROWN SUGAR ✦ ';
+          ctx.font = `800 ${0.27 * rB}px "Big Shoulders Display", "BSD", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          for (let i = 0; i < str.length; i++) {
+            const ang = (i / str.length) * Math.PI * 2 - Math.PI * 0.5;
+            ctx.save();
+            ctx.translate(cx + Math.cos(ang) * 0.74 * rB, cy + Math.sin(ang) * 0.74 * rB);
+            ctx.rotate(ang + Math.PI * 0.5);
+            ctx.fillText(str[i], 0, 0);
+            ctx.restore();
+          }
+        });
+        ringBadge.mesh.position.set(rbX, rbY, 1);
+        ringBadge.baseRot = 0;
+        stickerLayer.add(ringBadge.mesh);
+      }
+
+      // Scribble loop (draw-on)
+      const scribblePts = (portrait
+        ? [[14,262],[10,244],[26,232],[46,236],[56,248],[48,262],[34,262],[28,252],[38,244],[54,250],[60,268],[62,290]]
+        : [[322,446],[316,414],[344,394],[392,392],[432,404],[436,428],[410,446],[380,446],[368,430],[388,418],[426,424],[452,446],[470,472]]
+      ).map(([x, y]) => mapPt(x, y));
+      const scribbleSampled = catmullRomPoints(scribblePts, 220);
+      const scribble = makeSimpleSprite(W, H, () => {});
+      scribble.mesh.position.set(W * 0.5, H * 0.5, 1);
+      scribble.draw = (prog) => {
+        const ctx = scribble.ctx;
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, scribble.canvas.width, scribble.canvas.height);
+        ctx.scale(scribble.canvas.width / W, scribble.canvas.height / H);
+        const n = Math.floor(clamp(prog) * scribbleSampled.length);
+        if (n >= 2) {
+          ctx.beginPath();
+          ctx.moveTo(scribbleSampled[0][0], scribbleSampled[0][1]);
+          for (let i = 1; i < n; i++) ctx.lineTo(scribbleSampled[i][0], scribbleSampled[i][1]);
+          ctx.strokeStyle = '#D9A066';
+          ctx.lineWidth = 5 * s;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.stroke();
+        }
+        ctx.restore();
+        scribble.tex.needsUpdate = true;
+      };
+      stickerLayer.add(scribble.mesh);
+
+      // Up arrow to cup
+      const upArrowPts = (portrait
+        ? [[150,762],[128,732],[118,700],[122,668]]
+        : [[666,772],[648,740],[645,705],[656,670]]
+      ).map(([x, y]) => mapPt(x, y));
+      const upArrowSampled = catmullRomPoints(upArrowPts, 220);
+      const upArrow = makeSimpleSprite(W, H, () => {});
+      upArrow.mesh.position.set(W * 0.5, H * 0.5, 1);
+      upArrow.baseRot = 0;
+      upArrow.draw = (prog) => {
+        const ctx = upArrow.ctx;
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, upArrow.canvas.width, upArrow.canvas.height);
+        ctx.scale(upArrow.canvas.width / W, upArrow.canvas.height / H);
+        const n = Math.floor(clamp(prog) * upArrowSampled.length);
+        if (n >= 2) {
+          ctx.beginPath();
+          ctx.moveTo(upArrowSampled[0][0], upArrowSampled[0][1]);
+          for (let i = 1; i < n; i++) ctx.lineTo(upArrowSampled[i][0], upArrowSampled[i][1]);
+          ctx.strokeStyle = '#D9A066';
+          ctx.lineWidth = 5 * s;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+          if (prog > 0.97) {
+            const last = upArrowSampled[upArrowSampled.length - 1];
+            const prev = upArrowSampled[upArrowSampled.length - 8];
+            const ang = Math.atan2(last[1] - prev[1], last[0] - prev[0]);
+            const hl = 18 * s;
+            ctx.beginPath();
+            ctx.moveTo(last[0] - Math.cos(ang - 0.55) * hl, last[1] - Math.sin(ang - 0.55) * hl);
+            ctx.lineTo(last[0], last[1]);
+            ctx.lineTo(last[0] - Math.cos(ang + 0.55) * hl, last[1] - Math.sin(ang + 0.55) * hl);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+        upArrow.tex.needsUpdate = true;
+      };
+      stickerLayer.add(upArrow.mesh);
+
+      // Down arrow to SCROLL DOWN
+      const downArrowPts = (portrait
+        ? [[330,690],[334,728],[336,764]]
+        : [[1008,438],[996,474],[1000,510],[1016,546]]
+      ).map(([x, y]) => mapPt(x, y));
+      const downArrowSampled = catmullRomPoints(downArrowPts, 220);
+      const downArrow = makeSimpleSprite(W, H, () => {});
+      downArrow.mesh.position.set(W * 0.5, H * 0.5, 1);
+      downArrow.baseRot = 0;
+      downArrow.draw = (prog) => {
+        const ctx = downArrow.ctx;
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, downArrow.canvas.width, downArrow.canvas.height);
+        ctx.scale(downArrow.canvas.width / W, downArrow.canvas.height / H);
+        const n = Math.floor(clamp(prog) * downArrowSampled.length);
+        if (n >= 2) {
+          ctx.beginPath();
+          ctx.moveTo(downArrowSampled[0][0], downArrowSampled[0][1]);
+          for (let i = 1; i < n; i++) ctx.lineTo(downArrowSampled[i][0], downArrowSampled[i][1]);
+          ctx.strokeStyle = '#D9A066';
+          ctx.lineWidth = 5 * s;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+          if (prog > 0.97) {
+            const last = downArrowSampled[downArrowSampled.length - 1];
+            const prev = downArrowSampled[downArrowSampled.length - 8];
+            const ang = Math.atan2(last[1] - prev[1], last[0] - prev[0]);
+            const hl = 18 * s;
+            ctx.beginPath();
+            ctx.moveTo(last[0] - Math.cos(ang - 0.55) * hl, last[1] - Math.sin(ang - 0.55) * hl);
+            ctx.lineTo(last[0], last[1]);
+            ctx.lineTo(last[0] - Math.cos(ang + 0.55) * hl, last[1] - Math.sin(ang + 0.55) * hl);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+        downArrow.tex.needsUpdate = true;
+      };
+      stickerLayer.add(downArrow.mesh);
+
+      // Tags: PUNCH THE SEAL & SCROLL DOWN
+      const makeTag = (label, cx, cy, tw, th) => {
+        const tag = makeSimpleSprite(tw, th, (ctx, w, h) => {
+          ctx.fillStyle = '#D9A066';
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#1B0B04';
+          ctx.font = `800 ${0.58 * h}px "Big Shoulders Display", "BSD", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, w * 0.5, h * 0.53);
+        });
+        tag.mesh.position.set(cx, cy, 2);
+        tag.mat.opacity = 0;
+        stickerLayer.add(tag.mesh);
+        return tag;
+      };
+      const [psX, psY] = portrait ? mapPt(195, 790) : mapPt(720, 803);
+      const punchTag = makeTag('PUNCH THE SEAL', psX, psY, (portrait ? 190 : 223) * s, (portrait ? 46 : 53) * s);
+      const [sdX, sdY] = portrait ? mapPt(300, 792) : mapPt(1040, 590);
+      const scrollTag = makeTag('SCROLL DOWN', sdX, sdY, (portrait ? 150 : 200) * s, (portrait ? 40 : 53) * s);
+
+      // Curved text SLURP RESPONSIBLY (desktop only)
+      let curvedText = null;
+      if (!portrait) {
+        const ctR = 262 * s;
+        const [ctX, ctY] = mapPt(718, 378);
+        curvedText = makeSimpleSprite(ctR * 2.4, ctR * 2.4, (ctx, w, h) => {
+          const cx = w * 0.5, cy = h * 0.5;
+          const str = 'SLURP RESPONSIBLY';
+          const sz = 40 * s;
+          ctx.fillStyle = '#D9A066';
+          ctx.font = `800 ${sz}px "Big Shoulders Display", "BSD", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const totalAng = (str.length * sz * 0.55) / ctR;
+          for (let i = 0; i < str.length; i++) {
+            const frac = i / (str.length - 1) - 0.5;
+            const ang = Math.PI * 0.5 - frac * totalAng;
+            ctx.save();
+            ctx.translate(cx + Math.cos(ang) * ctR, cy + Math.sin(ang) * ctR);
+            ctx.rotate(ang - Math.PI * 0.5);
+            ctx.fillText(str[i], 0, 0);
+            ctx.restore();
+          }
+        });
+        curvedText.mesh.position.set(ctX, ctY, 1);
+        curvedText.mesh.rotation.z = THREE.MathUtils.degToRad(-90);
+        stickerLayer.add(curvedText.mesh);
+      }
+
+      // Googly eyes
+      const [eyX, eyY] = portrait ? mapPt(70, 620) : mapPt(122, 808);
+      const eyS = (portrait ? 0.62 : 1) * s;
+      const eyes = makeSimpleSprite(110 * eyS, 70 * eyS, (ctx, w, h) => {
+        const cx = w * 0.5, cy = h * 0.5;
+        ctx.strokeStyle = '#D9A066';
+        ctx.fillStyle = '#D9A066';
+        ctx.lineWidth = 5 * eyS;
+        for (const dx of [-18 * eyS, 18 * eyS]) {
+          ctx.beginPath();
+          ctx.ellipse(cx + dx, cy, 17 * eyS * 0.5, 26 * eyS * 0.5, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(cx + dx + 2.5 * eyS, cy + 3 * eyS, 4 * eyS, 5.5 * eyS, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // two short motion ticks on left
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx - 34 * eyS, cy - 8 * eyS);
+        ctx.lineTo(cx - 42 * eyS, cy - 12 * eyS);
+        ctx.moveTo(cx - 34 * eyS, cy + 8 * eyS);
+        ctx.lineTo(cx - 42 * eyS, cy + 12 * eyS);
+        ctx.stroke();
+      });
+      eyes.mesh.position.set(eyX, eyY, 1);
+      eyes.baseY = eyY;
+      eyes.baseRot = 0;
+      stickerLayer.add(eyes.mesh);
+
+      // Smiley
+      const smR = (portrait ? 26 : 58) * s;
+      const [smX, smY] = portrait ? mapPt(42, 792) : mapPt(1325, 778);
+      const smiley = makeSimpleSprite(smR * 2.3, smR * 2.3, (ctx, w, h) => {
+        const cx = w * 0.5, cy = h * 0.5;
+        ctx.strokeStyle = '#D9A066';
+        ctx.fillStyle = '#D9A066';
+        ctx.lineWidth = Math.max(3, 0.085 * smR);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(cx, cy, smR, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx - smR * 0.32, cy - smR * 0.2, smR * 0.1, 0, Math.PI * 2);
+        ctx.arc(cx + smR * 0.32, cy - smR * 0.2, smR * 0.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(cx, cy + smR * 0.08, smR * 0.52, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+      });
+      smiley.mesh.position.set(smX, smY, 1);
+      smiley.baseRot = 0;
+      stickerLayer.add(smiley.mesh);
+
+      // Star cluster (after opening)
+      const [scX, scY] = portrait ? mapPt(300, 330) : mapPt(868, 300);
+      const starCluster = makeSimpleSprite(100 * s, 100 * s, (ctx, w, h) => {
+        const cx = w * 0.5, cy = h * 0.5;
+        drawSparkle(ctx, cx, cy, 22 * s, '#AF97CB');
+        drawSparkle(ctx, cx + 26 * s, cy - 24 * s, 11 * s, '#AF97CB');
+        ctx.strokeStyle = '#D9A066';
+        ctx.lineWidth = 3 * s;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx - 24 * s - 8 * s, cy + 26 * s);
+        ctx.lineTo(cx - 24 * s + 8 * s, cy + 26 * s);
+        ctx.moveTo(cx - 24 * s, cy + 26 * s - 8 * s);
+        ctx.lineTo(cx - 24 * s, cy + 26 * s + 8 * s);
+        ctx.stroke();
+      });
+      starCluster.mesh.position.set(scX, scY, 1);
+      starCluster.mat.opacity = 0;
+      stickerLayer.add(starCluster.mesh);
+
+      // 9 Drifting icons
+      const driftSpecs = [
+        ['lightning', 70, '#D9A066'],
+        ['plus', 20, '#AF97CB'],
+        ['sparkle', 50, '#AF97CB'],
+        ['asterisk', 20, '#AF97CB'],
+        ['sparkle', 20, '#AF97CB'],
+        ['sparkle', 20, '#AF97CB'],
+        ['plus', 20, '#AF97CB'],
+        ['sparkle', 50, '#AF97CB'],
+        ['smiley', 70, '#D9A066'],
+      ];
+      for (const [kind, px, col] of driftSpecs) {
+        const sz = px * s;
+        const icon = makeSimpleSprite(sz * 1.3, sz * 1.3, (ctx, w, h) => {
+          const cx = w * 0.5, cy = h * 0.5, r = sz * 0.45;
+          ctx.strokeStyle = col;
+          ctx.fillStyle = col;
+          ctx.lineWidth = Math.max(2, sz * 0.08);
+          ctx.lineCap = 'round';
+          if (kind === 'sparkle') drawSparkle(ctx, cx, cy, r, col);
+          else if (kind === 'plus') {
+            ctx.beginPath();
+            ctx.moveTo(cx - r, cy); ctx.lineTo(cx + r, cy);
+            ctx.moveTo(cx, cy - r); ctx.lineTo(cx, cy + r);
+            ctx.stroke();
+          } else if (kind === 'asterisk') {
+            for (let k = 0; k < 3; k++) {
+              const a = (k * Math.PI) / 3;
+              ctx.beginPath();
+              ctx.moveTo(cx - Math.cos(a) * r, cy - Math.sin(a) * r);
+              ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+              ctx.stroke();
+            }
+          } else if (kind === 'lightning') {
+            ctx.beginPath();
+            ctx.moveTo(cx + r * 0.15, cy - r);
+            ctx.lineTo(cx - r * 0.5, cy + r * 0.08);
+            ctx.lineTo(cx, cy + r * 0.08);
+            ctx.lineTo(cx - r * 0.15, cy + r);
+            ctx.lineTo(cx + r * 0.5, cy - r * 0.08);
+            ctx.lineTo(cx, cy - r * 0.08);
+            ctx.closePath();
+            ctx.fill();
+          } else if (kind === 'smiley') {
+            ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(cx - r * 0.3, cy - r * 0.2, r * 0.1, 0, Math.PI * 2);
+            ctx.arc(cx + r * 0.3, cy - r * 0.2, r * 0.1, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath(); ctx.arc(cx, cy + r * 0.05, r * 0.5, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+          }
+        });
+        icon.mesh.position.set(Math.random() * W, Math.random() * H, 0);
+        icon.rand = 0.5 + Math.random() * 0.8;
+        stickerLayer.add(icon.mesh);
+        driftingIcons.push(icon);
+      }
+
+      heroObjects = { cupX, cupY, cupD, pearlWord, teaWord, starburst, ringBadge, scribble, upArrow, downArrow, punchTag, scrollTag, curvedText, eyes, smiley, starCluster };
+    }
+
+    // Liquid particles (1000) & Blur
+    const liqScene = new THREE.Scene();
+    const liqCam = new THREE.OrthographicCamera(0, W, 0, H, -10, 10);
+    const LIQ_COUNT = 1000;
+    const liqPos = new Float32Array(LIQ_COUNT * 3);
+    const liqRand0 = new Float32Array(LIQ_COUNT);
+    const liqRand1 = new Float32Array(LIQ_COUNT);
+    for (let i = 0; i < LIQ_COUNT; i++) {
+      liqRand0[i] = Math.random();
+      liqRand1[i] = Math.random();
+      liqPos[i * 3] = -9999;
+      liqPos[i * 3 + 1] = -9999;
+    }
+    const liqGeo = new THREE.BufferGeometry();
+    liqGeo.setAttribute('position', new THREE.BufferAttribute(liqPos, 3));
+    const liqMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: { uSize: { value: 0.11 * H * 0.3 } },
+      vertexShader: `
+        uniform float uSize;
+        void main() {
+          gl_PointSize = uSize;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        void main() {
+          float dist = length(gl_PointCoord - 0.5);
+          if (dist > 0.5) discard;
+          float d = clamp(1.0 - 2.0 * dist, 0.0, 1.0);
+          gl_FragColor = vec4(0.2 * d, d, 2.0 * d, 1.0);
+        }
+      `,
+    });
+    liqScene.add(new THREE.Points(liqGeo, liqMat));
+
+    const blurCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    const blurMat = new THREE.ShaderMaterial({
+      uniforms: { tDiffuse: { value: null }, uDir: { value: new THREE.Vector2(0.005, 0) } },
+      vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+      fragmentShader: `
+        varying vec2 vUv;
+        uniform sampler2D tDiffuse;
+        uniform vec2 uDir;
+        void main() {
+          vec4 sum = texture2D(tDiffuse, vUv) * 0.15;
+          for (int i = 1; i <= 6; i++) {
+            float w = 0.15 * exp(-float(i * i) / 14.0);
+            vec2 off = uDir * float(i);
+            sum += texture2D(tDiffuse, vUv + off) * w;
+            sum += texture2D(tDiffuse, vUv - off) * w;
+          }
+          gl_FragColor = sum;
+        }
+      `,
+    });
+    const blurScene = new THREE.Scene();
+    blurScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), blurMat));
+
+    // Pearls & Fizz shared layer
+    const pearlsScene = new THREE.Scene();
+    const pearlsCam = new THREE.OrthographicCamera(0, W, 0, H, -10, 10);
+    let PEARL_COUNT = isPhone() ? 160 : 320;
+    const pPos = new Float32Array(320 * 3);
+    const pSize = new Float32Array(320);
+    const pKind = new Float32Array(320); // 0 = pearl, 1 = fizz
+    const pSpeed = new Float32Array(320);
+    const pRand = new Float32Array(320);
+    for (let i = 0; i < 320; i++) {
+      pPos[i * 3] = Math.random() * W;
+      pPos[i * 3 + 1] = Math.random() * H;
+      const isPearl = i < 320 * 0.45;
+      pKind[i] = isPearl ? 0 : 1;
+      pRand[i] = Math.random();
+      pSpeed[i] = (0.15 + Math.random() * 0.45) * (isPearl ? 1 : 1.4);
+      pSize[i] = isPearl ? (14 + Math.random() * 16) : (3 + Math.random() * 6);
+    }
+    const pearlsGeo = new THREE.BufferGeometry();
+    pearlsGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+    pearlsGeo.setAttribute('aSize', new THREE.BufferAttribute(pSize, 1));
+    pearlsGeo.setAttribute('aKind', new THREE.BufferAttribute(pKind, 1));
+    const pearlsMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: { uScale: { value: clamp(H / 900, 0.7, 1.4) * 0.5 } },
+      vertexShader: `
+        attribute float aSize;
+        attribute float aKind;
+        varying float vKind;
+        uniform float uScale;
+        void main() {
+          vKind = aKind;
+          gl_PointSize = aSize * uScale;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        varying float vKind;
+        void main() {
+          vec2 p = gl_PointCoord - 0.5;
+          float d = length(p);
+          if (d > 0.5) discard;
+          if (vKind < 0.5) {
+            float disc = smoothstep(0.5, 0.44, d);
+            float hi = smoothstep(0.18, 0.04, length(p - vec2(-0.17, -0.19)));
+            gl_FragColor = vec4(disc, hi, 0.0, 1.0);
+          } else {
+            float ring = smoothstep(0.5, 0.4, d) - smoothstep(0.32, 0.24, d);
+            float hi = smoothstep(0.16, 0.04, length(p - vec2(-0.14, -0.14))) * 0.6;
+            gl_FragColor = vec4(0.0, 0.0, clamp(ring + hi, 0.0, 1.0), 1.0);
+          }
+        }
+      `,
+    });
+    pearlsScene.add(new THREE.Points(pearlsGeo, pearlsMat));
+
+    // Cursor Trail (ping-pong)
+    const trailScene = new THREE.Scene();
+    const trailMat = new THREE.ShaderMaterial({
+      uniforms: {
+        tPrev: { value: null },
+        uPointer: { value: new THREE.Vector2(0.5, 0.5) },
+        uSpeed: { value: 0 },
+        uAspect: { value: W / H },
+        uActive: { value: 0 },
+      },
+      vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+      fragmentShader: `
+        varying vec2 vUv;
+        uniform sampler2D tPrev;
+        uniform vec2 uPointer;
+        uniform float uSpeed;
+        uniform float uAspect;
+        uniform float uActive;
+        void main() {
+          vec4 prev = texture2D(tPrev, vUv) * vec4(0.9, 0.965, 0.95, 1.0);
+          vec2 d = vUv - uPointer;
+          d.x *= uAspect;
+          float splat = exp(-dot(d, d) / (0.06 * 0.06)) * uActive;
+          prev.g = clamp(prev.g + splat * (0.25 + uSpeed * 0.9), 0.0, 1.0);
+          prev.b = clamp(prev.b + splat * uSpeed, 0.0, 1.0);
+          prev.r = clamp(prev.r + splat * uSpeed * 0.6, 0.0, 1.0);
+          gl_FragColor = prev;
+        }
+      `,
+    });
+    trailScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), trailMat));
+
+    // Section 2: BOBA HOURS BREWING
+    const sec2Scene = new THREE.Scene();
+    const sec2Cam = new THREE.OrthographicCamera(0, W, 0, H, -100, 100);
+    const sec2WordGroup = new THREE.Group();
+    const sec2IconsGroup = new THREE.Group();
+    const sec2LabelsGroup = new THREE.Group();
+    sec2Scene.add(sec2IconsGroup);
+    sec2Scene.add(sec2WordGroup);
+    sec2Scene.add(sec2LabelsGroup);
+
+    const sec2LetterMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: {
+        uTex: { value: null },
+        uLiq: { value: null },
+        uRes: { value: new THREE.Vector2(W, H) },
+        uT: { value: 0 },
+        uTbg: { value: 0 },
+        uAnim: { value: 0 },
+        uCap: { value: 200 },
+        uGhost: { value: new THREE.Color(COLORS.sec2Ghost) },
+        uSolid: { value: new THREE.Color(COLORS.sec2Text) },
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        uniform float uT, uAnim, uCap;
+        void main() {
+          vUv = uv;
+          vec3 p = position;
+          p.y -= (240.0 + uAnim * 200.0 * (1.0 - uT)) / 200.0 * uCap;
+          p.y += (240.0 / 200.0) * uCap * uT;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+        }
+      `,
+      fragmentShader: `
+        varying vec2 vUv;
+        uniform sampler2D uTex;
+        uniform sampler2D uLiq;
+        uniform vec2 uRes;
+        uniform float uT, uTbg;
+        uniform vec3 uGhost, uSolid;
+        void main() {
+          float g = texture2D(uTex, vUv).r;
+          float a = g * uT;
+          if (a < 0.01) discard;
+          vec2 st = gl_FragCoord.xy / uRes;
+          vec4 liq = texture2D(uLiq, st);
+          float dist = (1.0 - distance(st, vec2(0.5)) * 0.5) * uTbg;
+          float l = smoothstep(0.5, 1.0, 1.0 - (1.0 - (liq.r + liq.b) - dist));
+          // Simplify: where stream passes or center-out Tbg fills
+          float reveal = clamp((liq.r + liq.b) * 1.4 + dist * 2.0, 0.0, 1.0);
+          vec3 col = mix(uGhost, uSolid, smoothstep(0.25, 0.75, reveal));
+          gl_FragColor = vec4(col, a);
+        }
+      `,
+    });
+
+    let sec2State = { chars: [], icons: [], w: 1, h: 1, T: 0, Tbg: 0 };
+
+    function buildSec2() {
+      sec2WordGroup.clear();
+      sec2IconsGroup.clear();
+      sec2LabelsGroup.clear();
+      sec2State.chars = [];
+      sec2State.icons = [];
+
+      const { portrait } = getLayout();
+      const cap = 200;
+      const fontSpec = `900 140px "Big Shoulders Display", "BSD", sans-serif`;
+
+      const measureWord = (word) => {
+        const meshes = [];
+        let tw = 0;
+        for (const ch of word) {
+          const item = makeGlyphMesh(ch, fontSpec, cap, sec2LetterMat);
+          meshes.push(item);
+          tw += item.adv;
+        }
+        return { meshes, w: tw, h: cap };
+      };
+
+      const wBoba = measureWord('BOBA');
+      const wHours = measureWord('HOURS');
+      const wBrew = measureWord('BREWING');
+
+      const placeWord = (wObj, ox, oy, scale) => {
+        let cx = ox;
+        for (const item of wObj.meshes) {
+          item.mesh.scale.setScalar(scale);
+          item.mesh.position.set(cx + item.adv * scale * 0.5, oy, 0);
+          item.mesh.material.uniforms.uAnim.value = Math.random();
+          item.mesh.material.uniforms.uCap.value = cap;
+          cx += item.adv * scale;
+          sec2WordGroup.add(item.mesh);
+          sec2State.chars.push(item.mesh);
+        }
+      };
+
+      let totalW = 0, totalH = 0;
+      if (!portrait) {
+        const gap = 0.02 * cap;
+        const gapX = 3 * gap;
+        const line1W = wBoba.w + gapX + wHours.w;
+        const sBrew = line1W / wBrew.w;
+        totalW = line1W;
+        totalH = cap + gap + cap * sBrew;
+        const ox = -0.505 * totalW;
+        const oy = -0.482 * totalH + cap * 0.5;
+        placeWord(wBoba, ox, oy, 1);
+        placeWord(wHours, ox + wBoba.w + gapX, oy, 1);
+        placeWord(wBrew, ox, oy + cap * 0.5 + gap + cap * sBrew * 0.5, sBrew);
+      } else {
+        const maxW = Math.max(wBoba.w, wHours.w, wBrew.w);
+        const s1 = maxW / wBoba.w, s2 = maxW / wHours.w, s3 = maxW / wBrew.w;
+        const h1 = cap * s1, h2 = cap * s2, h3 = cap * s3;
+        const gap = 0.02 * (h1 + h2 + h3);
+        totalW = maxW;
+        totalH = h1 + h2 + h3 + 2 * gap;
+        const ox = -0.51 * totalW;
+        let cy = -0.49 * totalH;
+        placeWord(wBoba, ox, cy + h1 * 0.5, s1); cy += h1 + gap;
+        placeWord(wHours, ox, cy + h2 * 0.5, s2); cy += h2 + gap;
+        placeWord(wBrew, ox, cy + h3 * 0.5, s3);
+      }
+      sec2State.w = totalW;
+      sec2State.h = totalH;
+
+      // 6 drifting dark icons
+      const kinds = ['flower', 'squiggle', 'star', 'dots', 'flower', 'cup'];
+      for (const k of kinds) {
+        const icon = makeSimpleSprite(48, 48, (ctx, w, h) => {
+          const cx = w * 0.5, cy = h * 0.5;
+          ctx.strokeStyle = '#3A1608';
+          ctx.fillStyle = '#3A1608';
+          ctx.lineWidth = 3;
+          ctx.lineCap = 'round';
+          if (k === 'flower') {
+            for (let a = 0; a < 5; a++) {
+              const ang = (a * Math.PI * 2) / 5;
+              ctx.beginPath();
+              ctx.arc(cx + Math.cos(ang) * 9, cy + Math.sin(ang) * 9, 6, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          } else if (k === 'squiggle') {
+            ctx.beginPath();
+            ctx.moveTo(8, 24); ctx.bezierCurveTo(16, 10, 32, 38, 40, 24);
+            ctx.stroke();
+          } else if (k === 'star') {
+            drawSparkle(ctx, cx, cy, 18, '#3A1608', true, 3);
+          } else if (k === 'dots') {
+            for (const [dx, dy] of [[-7, 5], [7, 5], [0, -7]]) {
+              ctx.beginPath(); ctx.arc(cx + dx, cy + dy, 5, 0, Math.PI * 2); ctx.fill();
+            }
+          } else {
+            ctx.strokeRect(14, 14, 20, 24);
+            ctx.beginPath(); ctx.moveTo(24, 14); ctx.lineTo(28, 6); ctx.stroke();
+          }
+        });
+        icon.mesh.position.set(Math.random() * W, Math.random() * H, 0);
+        icon.rand = 0.5 + Math.random() * 0.7;
+        sec2IconsGroup.add(icon.mesh);
+        sec2State.icons.push(icon);
+      }
+
+      addEdgeLabels(sec2LabelsGroup, '#3A1608');
+    }
+
+    function addEdgeLabels(group, color) {
+      const sz = Math.max(11, 11);
+      const xOff = Math.max(18, 0.017 * W);
+      const items = [
+        ['FRESH TAPIOCA', xOff, 0.12 * H, -Math.PI * 0.5],
+        ['ANY SWEET', xOff, 0.88 * H, -Math.PI * 0.5],
+        ['SHAKEN TO ORDER, ICED', W - xOff, 0.12 * H, Math.PI * 0.5],
+        ['SLOW STEEPED', W - xOff, 0.88 * H, Math.PI * 0.5],
+      ];
+      for (const [txt, x, y, rot] of items) {
+        const sp = makeSimpleSprite(220, 28, (ctx, w, h) => {
+          ctx.fillStyle = color;
+          ctx.font = `400 ${sz}px "DM Mono", "DMM", monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(txt, w * 0.5, h * 0.5);
+        });
+        sp.mesh.position.set(x, y, 5);
+        sp.mesh.rotation.z = rot;
+        group.add(sp.mesh);
+      }
+    }
+
+    // Section 3: PILE SPOONFULS / SKY HIGHER + Toppings Physics
+    const sec3Scene = new THREE.Scene();
+    const sec3Cam = new THREE.OrthographicCamera(0, W, 0, H, -100, 100);
+    const sec3WordGroup = new THREE.Group();
+    const sec3ToppingsGroup = new THREE.Group();
+    const sec3LabelsGroup = new THREE.Group();
+    sec3Scene.add(sec3WordGroup);
+    sec3Scene.add(sec3ToppingsGroup);
+    sec3Scene.add(sec3LabelsGroup);
+
+    const sec3LetterMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: {
+        uTex: { value: null },
+        uPearls: { value: null },
+        uRes: { value: new THREE.Vector2(W, H) },
+        uT: { value: 0 },
+        uTime: { value: 0 },
+        uRand: { value: 0 },
+        uCap: { value: 200 },
+        uCream: { value: new THREE.Color(COLORS.cream) },
+        uTaro: { value: new THREE.Color(COLORS.sec3Fill) },
+      },
+      vertexShader: `
+        ${NOISE_GLSL}
+        varying vec2 vUv;
+        uniform float uT, uTime, uRand, uCap;
+        void main() {
+          vUv = uv;
+          vec3 p = position;
+          float breathe = smoothstep(0.0, 1.0, simplexNoise(vec2(uTime * 0.45 + uRand * 0.1, 0.0)) * 0.3 + 1.0);
+          p.y *= mix(0.94, 1.06, breathe);
+          float sub = smoothstep(0.0, 0.4, uT);
+          p.y -= (240.0 + uRand * 50.0 * (1.0 - sub)) / 200.0 * uCap;
+          p.y += (240.0 / 200.0) * uCap * sub;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+        }
+      `,
+      fragmentShader: `
+        ${NOISE_GLSL}
+        varying vec2 vUv;
+        uniform sampler2D uTex;
+        uniform sampler2D uPearls;
+        uniform vec2 uRes;
+        uniform float uT, uTime, uRand;
+        uniform vec3 uCream, uTaro;
+        void main() {
+          float g = texture2D(uTex, vUv).r;
+          if (g < 0.01) discard;
+          float n = abs(simplexNoise(vUv * vec2(0.3, 0.2) + uTime * 0.4 + uRand * 0.25));
+          float divider = 1.0 - (vUv.y + n * 0.2);
+          float e0 = crange(uT, 0.3, 1.0, -0.4, 1.32);
+          float e1 = crange(uT, 0.3, 1.0, -0.42, 1.31);
+          float ct = smoothstep(e1, e0, divider);
+          vec4 pf = texture2D(uPearls, gl_FragCoord.xy / uRes);
+          vec3 col = mix(uCream, uTaro, ct) + (pf.b * 0.55 + pf.g * 0.4) * ct;
+          gl_FragColor = vec4(col, g);
+        }
+      `,
+    });
+
+    let sec3State = { words: [[], [], [], []], w: 1, h: 1 };
+    const TOPPING_POOL = 100;
+    const toppings = [];
+    let toppingCursor = 0;
+
+    function buildToppingsPool() {
+      sec3ToppingsGroup.clear();
+      toppings.length = 0;
+      const phone = isPhone();
+      const sz = 0.1 * H * (phone ? 1.1 : 1);
+      for (let i = 0; i < TOPPING_POOL; i++) {
+        const kind = i % 4;
+        const u0 = (kind % 2) * 0.5;
+        const v0 = kind < 2 ? 0.5 : 0;
+        const geo = new THREE.PlaneGeometry(sz, sz);
+        const uvAttr = geo.attributes.uv;
+        for (let k = 0; k < uvAttr.count; k++) {
+          uvAttr.setXY(k, u0 + uvAttr.getX(k) * 0.5, v0 + uvAttr.getY(k) * 0.5);
+        }
+        const mat = new THREE.MeshBasicMaterial({
+          map: toppingsTex,
+          transparent: true,
+          depthWrite: false,
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.visible = false;
+        sec3ToppingsGroup.add(mesh);
+        toppings.push({
+          mesh,
+          kind,
+          size: sz,
+          rad: (kind < 2 ? 0.34 : 0.3) * sz,
+          x: 0, y: 0, vx: 0, vy: 0, angle: 0, spin: 0,
+          active: false, spawnMs: 0,
+        });
+      }
+    }
+
+    function spawnTopping(x, y) {
+      if (!toppings.length || !toppingsTex) return;
+      const t = toppings[toppingCursor];
+      toppingCursor = (toppingCursor + 1) % TOPPING_POOL;
+      t.active = true;
+      t.mesh.visible = true;
+      t.mesh.material.map = toppingsTex;
+      t.mesh.material.needsUpdate = true;
+      t.x = x + (Math.random() - 0.5) * 12;
+      t.y = y;
+      t.vx = (Math.random() - 0.5) * 40;
+      t.vy = 0;
+      t.angle = Math.random() * Math.PI * 2;
+      t.spin = (Math.random() - 0.5) * 4;
+      t.spawnMs = performance.now();
+    }
+
+    function buildSec3() {
+      sec3WordGroup.clear();
+      sec3LabelsGroup.clear();
+      sec3State.words = [[], [], [], []];
+
+      const { portrait } = getLayout();
+      const cap = 200;
+      const fontSpec = `900 140px "Big Shoulders Display", "BSD", sans-serif`;
+      const measureWord = (word) => {
+        const meshes = [];
+        let tw = 0;
+        for (const ch of word) {
+          const item = makeGlyphMesh(ch, fontSpec, cap, sec3LetterMat);
+          meshes.push(item);
+          tw += item.adv;
+        }
+        return { meshes, w: tw };
+      };
+
+      const wPile = measureWord('PILE');
+      const wSky = measureWord('SKY');
+      const wSpoon = measureWord('SPOONFULS');
+      const wHigher = measureWord('HIGHER');
+
+      const placeWord = (wObj, ox, oy, scale, idx) => {
+        let cx = ox;
+        for (const item of wObj.meshes) {
+          item.mesh.scale.setScalar(scale);
+          item.mesh.position.set(cx + item.adv * scale * 0.5, oy, 0);
+          item.mesh.material.uniforms.uRand.value = Math.random();
+          item.mesh.material.uniforms.uCap.value = cap;
+          cx += item.adv * scale;
+          sec3WordGroup.add(item.mesh);
+          sec3State.words[idx].push(item.mesh);
+        }
+      };
+
+      let totalW = 0, totalH = 0;
+      if (!portrait) {
+        // Col 1: PILE over SKY, Col 2: SPOONFULS over HIGHER
+        const c1W = Math.max(wPile.w, wSky.w);
+        const sPile = c1W / wPile.w, sSky = c1W / wSky.w;
+        const c1H = cap * sPile + 0.02 * cap + cap * sSky;
+
+        const c2W = Math.max(wSpoon.w, wHigher.w);
+        const sSpoon = c2W / wSpoon.w, sHigher = c2W / wHigher.w;
+        const c2H = cap * sSpoon + 0.02 * cap + cap * sHigher;
+
+        const c2Scale = c1H / c2H;
+        const gapCol = 0.04 * c1W;
+        totalW = c1W + gapCol + c2W * c2Scale;
+        totalH = c1H;
+
+        const ox = -0.505 * totalW;
+        const oy = -0.482 * totalH;
+        placeWord(wPile, ox, oy + cap * sPile * 0.5, sPile, 0);
+        placeWord(wSky, ox, oy + cap * sPile + 0.02 * totalH + cap * sSky * 0.5, sSky, 1);
+
+        const ox2 = ox + c1W + gapCol;
+        const hSpoon = cap * sSpoon * c2Scale;
+        const hHigher = cap * sHigher * c2Scale;
+        placeWord(wSpoon, ox2, oy + hSpoon * 0.5, sSpoon * c2Scale, 2);
+        placeWord(wHigher, ox2, oy + hSpoon + 0.02 * totalH + hHigher * 0.5 + 0.013 * hHigher, sHigher * c2Scale, 3);
+      } else {
+        const list = [wPile, wSky, wSpoon, wHigher];
+        const maxW = Math.max(...list.map(w => w.w));
+        const gap = 0.02 * maxW;
+        let cy = 0;
+        const heights = list.map(w => cap * (maxW / w.w));
+        totalW = maxW;
+        totalH = heights.reduce((a, b) => a + b, 0) + 3 * gap;
+        cy = -0.48 * totalH;
+        list.forEach((wObj, idx) => {
+          const sc = maxW / wObj.w;
+          const h = heights[idx];
+          placeWord(wObj, -0.5 * totalW, cy + h * 0.5, sc, idx);
+          cy += h + gap;
+        });
+      }
+      sec3State.w = totalW;
+      sec3State.h = totalH;
+
+      addEdgeLabels(sec3LabelsGroup, '#4B2A6E');
+    }
+
+    // Hero Composite & Final Composite Passes
+    const heroCompScene = new THREE.Scene();
+    const heroCompMat = new THREE.ShaderMaterial({
+      uniforms: {
+        tScene: { value: null },
+        tLiq: { value: null },
+        tPearls: { value: null },
+        tTrail: { value: null },
+        uTime: { value: 0 },
+        uFoam: { value: 0 },
+        uAspect: { value: W / H },
+      },
+      vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+      fragmentShader: `
+        ${NOISE_GLSL}
+        varying vec2 vUv;
+        uniform sampler2D tScene;
+        uniform sampler2D tLiq;
+        uniform sampler2D tPearls;
+        uniform sampler2D tTrail;
+        uniform float uTime, uFoam, uAspect;
+        void main() {
+          vec3 col = texture2D(tScene, vUv).rgb;
+          vec4 liqTex = texture2D(tLiq, vUv);
+          float liq = smoothstep(0.05, 0.13, liqTex.r + 0.25 * liqTex.g);
+          vec4 pf = texture2D(tPearls, vUv);
+          float trail = texture2D(tTrail, vUv).g;
+
+          vec3 teaCol = vec3(0.701, 0.351, 0.133); // #D9A066 in linear approx
+          vec3 pearlCol = vec3(0.023, 0.005, 0.002); // #2A1208 linear
+
+          col = mix(col, teaCol, liq);
+          col = mix(col, pearlCol, pf.r * liq * 0.95);
+          col += pf.g * liq * 0.55 + pf.b * liq * 0.18;
+
+          // Foam dissolve
+          if (uFoam < 1.0) {
+            vec2 st = vUv * vec2(uAspect, 1.0) * 7.0;
+            vec2 ip = floor(st);
+            vec2 fp = fract(st);
+            float md = 8.0;
+            float bestR = 0.0;
+            for (int y = -1; y <= 1; y++) {
+              for (int x = -1; x <= 1; x++) {
+                vec2 nb = vec2(float(x), float(y));
+                vec2 h = hash22(ip + nb);
+                vec2 center = nb + 0.5 + 0.42 * sin(6.2831 * h + 1.5 * uFoam);
+                float d = length(center - fp);
+                float r = crange(uFoam, 0.42 * h.x, 0.5 + 0.42 * h.x, 0.0, 2.4 + 0.4 * h.y);
+                float val = d - 0.62 * r;
+                if (val < md) { md = val; bestR = val; }
+              }
+            }
+            float mask = smoothstep(0.04, -0.04, bestR);
+            col = mix(teaCol, col, mask);
+          }
+
+          col += min(trail, 0.15) * 0.05;
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+    });
+    heroCompScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), heroCompMat));
+
+    // Sec2 Post Pass
+    const sec2PostScene = new THREE.Scene();
+    const sec2PostMat = new THREE.ShaderMaterial({
+      uniforms: {
+        tSec2: { value: null },
+        tPearls: { value: null },
+        tTrail: { value: null },
+        uTime: { value: 0 },
+      },
+      vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+      fragmentShader: `
+        varying vec2 vUv;
+        uniform sampler2D tSec2, tPearls, tTrail;
+        uniform float uTime;
+        void main() {
+          float trail = texture2D(tTrail, vUv).b;
+          vec2 uv = (vUv - 0.5) * (1.0 + trail * 0.8) + 0.5;
+          float center = mix(0.275, 0.725, sin(uTime * 1.047 + uv.x * 5.586) * 0.5 + 0.5);
+          float s0 = clamp(uv.y / max(0.001, center), 0.0, 1.0);
+          float s1 = clamp((1.0 - uv.y) / max(0.001, 1.0 - center), 0.0, 1.0);
+          float strength = 0.5 - 0.5 * cos(3.14159 * (s0 * s1));
+          vec2 off = vec2(sin(uTime * 1.022 + 1.619), sin(uTime * 1.022)) * 0.195 * vec2(strength + 0.119, strength + 0.1) * 0.3;
+          vec3 col = texture2D(tSec2, clamp(uv + off * 0.15, 0.0, 1.0)).rgb;
+          vec4 pf = texture2D(tPearls, vUv);
+          vec3 pearlCol = vec3(0.023, 0.005, 0.002);
+          col = mix(col, pearlCol, pf.r * 0.9);
+          col += pf.g * 0.5 + pf.b * 0.14 + smoothstep(0.9, 1.0, trail) * 0.06;
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+    });
+    sec2PostScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), sec2PostMat));
+
+    // Final Screen Composite (wavy wipe + linear->sRGB)
+    const finalScene = new THREE.Scene();
+    const finalMat = new THREE.ShaderMaterial({
+      uniforms: {
+        tView1: { value: null },
+        tView2: { value: null },
+        uTrans: { value: 0 },
+        uTime: { value: 0 },
+        uVel: { value: 0 },
+        uInitScale: { value: 1 },
+      },
+      vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+      fragmentShader: `
+        ${NOISE_GLSL}
+        varying vec2 vUv;
+        uniform sampler2D tView1, tView2;
+        uniform float uTrans, uTime, uVel, uInitScale;
+        vec3 linearToSRGB(vec3 c) {
+          return mix(pow(max(c, 0.0), vec3(1.0 / 2.4)) * 1.055 - 0.055, c * 12.92, step(c, vec3(0.0031308)));
+        }
+        void main() {
+          float n = simplexNoise(vUv * 3.0 + uTime * 0.2) * 0.03 + hash21(vUv + uTime) * 0.004;
+          float sc = uInitScale * (1.0 + n * uVel);
+          vec2 suv = (vUv - 0.5) * sc + 0.5;
+          vec3 c1 = texture2D(tView1, clamp(suv, 0.0, 1.0)).rgb;
+          vec3 c2 = texture2D(tView2, clamp(suv, 0.0, 1.0)).rgb;
+
+          float inc = crange(sin(((uTime * 0.5 + vUv.x) * 0.4) * 20.0), -1.0, 1.0, -0.2, 0.0);
+          float cut = aastep(vUv.y + vUv.x * inc, crange(uTrans, 0.0, 1.0, inc, 1.0));
+          float cut2 = aastep(vUv.y + vUv.x * inc + 0.01 + n * 0.15, crange(uTrans, 0.0, 1.0, inc, 1.0));
+
+          vec3 col = mix(c1, c2, cut);
+          float rim = clamp(cut - cut2, 0.0, 1.0);
+          col = mix(col, col * 1.1, rim);
+
+          gl_FragColor = vec4(linearToSRGB(col), 1.0);
+        }
+      `,
+    });
+    finalScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), finalMat));
+
+    // Additional intermediate RTs for heroComp & sec2Post
+    let rtHeroComp = createRT(W, H);
+    let rtSec2Post = createRT(W, H);
+
+    // Input & Opening
+    function triggerOpen() {
+      if (sealOpened) return;
+      sealOpened = true;
+      sealOpenMs = performance.now();
+      document.documentElement.classList.remove('locked');
+    }
+
+    window.addEventListener('pointerdown', (e) => {
+      pointerDownX = e.clientX;
+      pointerDownY = e.clientY;
+      pointerDownMs = performance.now();
+      isDraggingDown = true;
+    });
+    window.addEventListener('pointermove', (e) => {
+      const nx = e.clientX / W;
+      const ny = 1 - e.clientY / H;
+      prevPointerUV.copy(pointerUV);
+      pointerUV.set(nx, ny);
+      pointerMoved = true;
+
+      targetTiltX = clamp((e.clientX / W) * 2 - 1, -1, 1);
+      targetTiltY = clamp((e.clientY / H) * 2 - 1, -1, 1);
+
+      if (!sealOpened && isDraggingDown) {
+        const thresh = (isPhone() ? 0.5 : 0.25) * H;
+        pullProgress = clamp((e.clientY - pointerDownY) / thresh);
+        if (pullProgress >= 1) triggerOpen();
+      }
+
+      // Spawn toppings on desktop in Sec 3
+      if (!isPhone()) {
+        const secs = getSections();
+        const sp3 = (smoothPos - secs[2].start) / secs[2].height;
+        if (smoothPos + H > secs[2].start && sp3 > 0 && frameCount % 4 === 0) {
+          spawnTopping(e.clientX, e.clientY);
+        }
+      }
+    });
+    window.addEventListener('pointerup', (e) => {
+      const dt = performance.now() - pointerDownMs;
+      const dist = Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY);
+      isDraggingDown = false;
+      if (!sealOpened && introStarted && dist <= 8 && dt <= 500) {
+        triggerOpen();
+      }
+    });
+    window.addEventListener('keydown', (e) => {
+      if (!sealOpened && introStarted && ['Enter', 'ArrowDown', 'PageDown', 'Space', ' ', 'End'].includes(e.key)) {
+        triggerOpen();
+      }
+    });
+    window.addEventListener('wheel', (e) => {
+      if (!sealOpened && introStarted && e.deltaY > 0) triggerOpen();
+    }, { passive: true });
+    let touchStartY = 0;
+    window.addEventListener('touchstart', (e) => {
+      if (e.touches[0]) touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    window.addEventListener('touchmove', (e) => {
+      if (!sealOpened && introStarted && e.touches[0] && touchStartY - e.touches[0].clientY > 30) {
+        triggerOpen();
+      }
+    }, { passive: true });
+
+    // Resize
+    function onResize() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      renderer.setSize(W, H, false);
+      cupCam.aspect = W / H;
+      cupCam.updateProjectionMatrix();
+
+      [heroCam, liqCam, pearlsCam, sec2Cam, sec3Cam].forEach((c) => {
+        c.right = W; c.bottom = H; c.updateProjectionMatrix();
+      });
+
+      rtHero.setSize(W, H);
+      rtHeroComp.setSize(W, H);
+      rtSec2.setSize(W, H);
+      rtSec2Post.setSize(W, H);
+      rtSec3.setSize(W, H);
+      rtLiq.setSize(Math.max(1, Math.floor(W * 0.3)), Math.max(1, Math.floor(H * 0.3)));
+      rtBlur.setSize(Math.max(1, Math.floor(W * 0.3)), Math.max(1, Math.floor(H * 0.3)));
+      rtPearls.setSize(Math.max(1, Math.floor(W * 0.5)), Math.max(1, Math.floor(H * 0.5)));
+
+      titleLetterBaseMat.uniforms.uRes.value.set(W, H);
+      sec2LetterMat.uniforms.uRes.value.set(W, H);
+      sec3LetterMat.uniforms.uRes.value.set(W, H);
+      heroCompMat.uniforms.uAspect.value = W / H;
+      trailMat.uniforms.uAspect.value = W / H;
+      liqMat.uniforms.uSize.value = 0.11 * H * 0.3;
+      pearlsMat.uniforms.uScale.value = clamp(H / 900, 0.7, 1.4) * 0.5;
+      PEARL_COUNT = isPhone() ? 160 : 320;
+
+      updateChrome();
+      updateSpacer();
+      buildHeroScene();
+      buildSec2();
+      buildSec3();
+      buildToppingsPool();
+    }
+    window.addEventListener('resize', onResize);
+
+    // Curves for timelines
+    const tumbleBez = cubicBezier(0.5, 0.0031, 0.7551, 0.8846);
+    const titleEase = cubicBezier(0.25, 0.46, 0.45, 0.94);
+    const tumbleCurve = cubicBezier(0.5, 0, 0.5, 1);
+
+    // Init after fonts
+    Promise.all([
+      document.fonts.load('900 100px "Big Shoulders Display"'),
+      document.fonts.load('800 100px "Big Shoulders Display"'),
+      document.fonts.load('400 20px "DM Mono"'),
+    ]).catch(() => {}).then(() => {
+      updateChrome();
+      updateSpacer();
+      buildHeroScene();
+      buildSec2();
+      buildSec3();
+      buildToppingsPool();
+      requestAnimationFrame(tick);
+    });
+
+    function tick(now) {
+      requestAnimationFrame(tick);
+      const dtMs = Math.min(50, now - lastTime);
+      const dt = dtMs / 1000;
+      const k = dtMs / 16.67;
+      lastTime = now;
+      frameCount++;
+
+      // Loader percentage
+      if (!introStarted) {
+        const targetPct = glbLoaded && toppingsLoaded ? 100 : Math.min(92, Math.round(glbProgress * 92));
+        displayPct = lerp(displayPct, targetPct, 0.12);
+        loadPctEl.textContent = Math.round(displayPct) + '%';
+      }
+
+      const phone = isPhone();
+      const secs = getSections();
+
+      // Smooth scroll
+      const targetScroll = sealOpened ? window.scrollY : 0;
+      prevSmoothPos = smoothPos;
+      if (Math.abs(targetScroll - smoothPos) < 0.5) smoothPos = targetScroll;
+      else smoothPos = lerp(smoothPos, targetScroll, phone ? 0.5 : 0.1);
+
+      const instVel = clamp(Math.abs(smoothPos - prevSmoothPos) / Math.max(1, dtMs) / 0.6);
+      scrollVelocity = lerp(scrollVelocity, instVel, 0.08);
+
+      // Top bar visibility
+      if (introStarted && (reducedMotion || now - introStartMs > 5570)) {
+        if (smoothPos < secs[0].height * 0.55) bar.classList.add('visible');
+        else bar.classList.remove('visible');
+      }
+
+      // Cursor tilt
+      if (!phone) {
+        tiltX = lerp(tiltX, targetTiltX, 0.05);
+        tiltY = lerp(tiltY, targetTiltY, 0.05);
+      } else {
+        tiltX = 0; tiltY = 0;
+      }
+
+      // Update trail ping-pong
+      if (!phone) {
+        const spd = clamp(pointerUV.distanceTo(prevPointerUV) * 40);
+        trailMat.uniforms.tPrev.value = rtTrailA.texture;
+        trailMat.uniforms.uPointer.value.copy(pointerUV);
+        trailMat.uniforms.uSpeed.value = pointerMoved ? spd : 0;
+        trailMat.uniforms.uActive.value = pointerMoved ? 1 : 0;
+        pointerMoved = false;
+        renderer.setRenderTarget(rtTrailB);
+        renderer.render(trailScene, blurCam);
+        [rtTrailA, rtTrailB] = [rtTrailB, rtTrailA];
+      }
+
+      // Intro timings
+      const elapsed = introStarted ? (reducedMotion ? 10000 : now - introStartMs) : 0;
+      const init = reducedMotion ? 1 : easeInOutExpo(clamp((elapsed - 600) / 2000));
+      const foam = reducedMotion ? 1 : clamp((elapsed - 1000) / 3000);
+      const sbScale = reducedMotion ? 1 : easeOutBack(clamp((elapsed - 1600) / 1000));
+      const titleT = reducedMotion ? 1 : clamp((elapsed - 1900) / 1433);
+      const scribbleIntro = reducedMotion ? 1 : easeOutCubic(clamp((elapsed - 1900) / 1000));
+      const arrowIntro = reducedMotion ? 1 : easeOutCubic(clamp((elapsed - 1900) / 2000));
+      const tumbleT = reducedMotion ? 1 : clamp((elapsed - 1900) / 3667);
+      const curvedRot = reducedMotion ? 0 : THREE.MathUtils.degToRad(-90 * (1 - easeOutQuart(clamp((elapsed - 3900) / 2000))));
+      const ready = elapsed >= 5570 || reducedMotion;
+
+      // Auto-pour 700 ms after ready
+      if (ready && !sealOpened && !reducedMotion && elapsed >= 6270) {
+        triggerOpen();
+      }
+      if (sealOpened && !pourStarted && now - sealOpenMs >= 700) {
+        pourStarted = true;
+        pourStartMs = now;
+      }
+
+      // Pull spring-back when not dragging
+      if (!sealOpened && !isDraggingDown) {
+        pullProgress = lerp(pullProgress, 0, 0.2);
+      }
+
+      // Seal animation
+      let sealNorm = pullProgress;
+      if (sealOpened) {
+        sealNorm = clamp((now - sealOpenMs) / 500);
+      }
+      const tab = tumbleBez(clamp(sealNorm));
+      const holeAmt = easeOutBack(clamp((sealNorm - 0.29) / 0.71));
+      if (strawGroup) {
+        strawGroup.rotation.z = THREE.MathUtils.degToRad(-80) * (1 - easeInOutExpo(clamp(tab * 1.25)));
+        strawGroup.position.y = -0.55 * strawLength * easeOutCubic(clamp((tab - 0.62) / 0.38));
+      }
+      if (holeMesh) {
+        holeMesh.scale.setScalar(holeAmt);
+      }
+
+      // Hero scroll choreography
+      const sp1 = clamp((smoothPos - secs[0].start) / secs[0].height);
+      const heroP = range(sp1, 0.423, 1, 0, 1, true);
+      const offset = 3 * (1 - init);
+
+      // Cup positioning & tumble
+      const eTumble = tumbleCurve(tumbleT);
+      const axialSpin = THREE.MathUtils.degToRad(27.6 + (-360 - 27.6) * eTumble);
+      const lie = THREE.MathUtils.degToRad(90 * (1 - eTumble));
+      const roll = THREE.MathUtils.degToRad(-29.6 * (1 - eTumble));
+
+      cupPivot.rotation.y = axialSpin;
+      cupGroup.rotation.set(offset + 0.1 * heroP + lie, 0.1 * heroP, roll + heroP);
+      cupGroup.position.x = 2 * heroP;
+
+      const focusY = offset - heroP;
+      cupCam.position.set(tiltX * 1.0, -tiltY * 0.5 + focusY, 6);
+      cupCam.lookAt(0, focusY, 0);
+      const unitPx = H / (2 * 6 * Math.tan(THREE.MathUtils.degToRad(15)));
+      const cupScale = (heroObjects.cupD / unitPx) / (2 * Math.max(0.001, lidR));
+      cupWrapper.scale.setScalar(cupScale);
+      cupCam.setViewOffset(W, H, W * 0.5 - heroObjects.cupX, H * 0.5 - heroObjects.cupY, W, H);
+
+      // Update hero stickers & titles
+      const zTitle = offset + 0.5 * heroP - 1;
+      const titleScale = 7 / (6 - zTitle);
+      titleLayer.scale.setScalar(titleScale);
+      titleLayer.position.set(W * 0.5 * (1 - titleScale), H * 0.5 * (1 - titleScale) - (H / 3) * heroP, 0);
+
+      const parX = phone ? 0 : range(tiltX, -1, 1, 0.025 * H, -0.025 * H);
+      const parY = phone ? 0 : range(tiltY, -1, 1, 0.021875 * H, -0.021875 * H);
+      stickerLayer.position.x = lerp(stickerLayer.position.x, parX, 0.035);
+      stickerLayer.position.y = lerp(stickerLayer.position.y, parY - (H / 3) * heroP, 0.035);
+
+      // Title letter uniforms
+      const aVal = titleEase(clamp(titleT / 0.86));
+      const bVal = titleEase(clamp((titleT - 0.32) / 0.68));
+      [heroObjects.pearlWord, heroObjects.teaWord].forEach((w) => {
+        if (!w) return;
+        for (const item of w.chars) {
+          item.mesh.material.uniforms.uA.value = aVal;
+          item.mesh.material.uniforms.uB.value = bVal;
+          item.mesh.material.uniforms.uTrail.value = rtTrailA.texture;
+        }
+      });
+
+      // Idle jiggle every 6s
+      jiggleTimer += dt;
+      const jigCycle = jiggleTimer % 6;
+      const stepTime = Math.floor(jigCycle / 0.125) * 0.125;
+      const applyJig = (obj, dur, offDeg, jDeg) => {
+        if (!obj) return;
+        if (jigCycle < dur && !reducedMotion) {
+          const p = stepTime / dur;
+          const rnd = (hash2(stepTime * 10, offDeg) - 0.5) * 2 * jDeg;
+          obj.mesh.rotation.z = (obj.baseRot || 0) + THREE.MathUtils.degToRad(offDeg * Math.sin(Math.PI * p) + rnd);
+        } else {
+          obj.mesh.rotation.z = obj.baseRot || 0;
+        }
+      };
+      applyJig(heroObjects.eyes, 1.111, 5, 2);
+      applyJig(heroObjects.upArrow, 2.0, 5, 2);
+      applyJig(heroObjects.ringBadge, 0.8, -3, 3);
+      applyJig(heroObjects.starburst, 1.6, 4, 2);
+      applyJig(heroObjects.smiley, 2.0, 5, 2);
+
+      if (heroObjects.starburst) {
+        heroObjects.starburst.mesh.scale.setScalar(sbScale);
+      }
+      if (heroObjects.curvedText) {
+        heroObjects.curvedText.mesh.rotation.z = curvedRot;
+      }
+      if (heroObjects.starCluster) {
+        const pulse = jigCycle < 1.6 && !reducedMotion ? 1 + 0.2 * Math.sin(Math.PI * (stepTime / 1.6)) : 1;
+        heroObjects.starCluster.mesh.scale.setScalar(pulse);
+        if (sealOpened) {
+          heroObjects.starCluster.mat.opacity = clamp((now - sealOpenMs - 200) / 350);
+        }
+      }
+
+      // Eyes bounce every 3.5-4.5s
+      if (heroObjects.eyes && !reducedMotion) {
+        eyeBounceTimer -= dt;
+        if (eyeBounceTimer <= 0 && eyeBounceState === 0) {
+          eyeBounceState = 1;
+          eyeBounceElapsed = 0;
+        }
+        if (eyeBounceState === 1) {
+          eyeBounceElapsed += dt;
+          const p = clamp(eyeBounceElapsed / 0.4);
+          heroObjects.eyes.mesh.position.y = heroObjects.eyes.baseY - 50 * easeOutCubic(p);
+          if (p >= 1) { eyeBounceState = 2; eyeBounceElapsed = 0; }
+        } else if (eyeBounceState === 2) {
+          eyeBounceElapsed += dt;
+          const p = clamp(eyeBounceElapsed / 0.8);
+          heroObjects.eyes.mesh.position.y = heroObjects.eyes.baseY - 50 * (1 - easeOutBounce(p));
+          if (p >= 1) { eyeBounceState = 0; eyeBounceTimer = 3.5 + Math.random(); }
+        }
+      }
+
+      // Tags & Arrows
+      if (heroObjects.punchTag) {
+        if (!sealOpened) {
+          heroObjects.punchTag.mat.opacity = ready ? easeOutCubic(clamp((elapsed - 5570) / 360)) : 0;
+        } else {
+          heroObjects.punchTag.mat.opacity = 1 - clamp((now - sealOpenMs) / 250);
+        }
+      }
+      if (heroObjects.upArrow) {
+        heroObjects.upArrow.draw(arrowIntro);
+        heroObjects.upArrow.mat.opacity = sealOpened ? 1 - clamp((now - sealOpenMs) / 500) : 1;
+      }
+      if (heroObjects.downArrow) {
+        if (sealOpened) {
+          heroObjects.downArrow.draw(easeOutCubic(clamp((now - sealOpenMs) / 2000)));
+        }
+      }
+      if (heroObjects.scrollTag) {
+        heroObjects.scrollTag.mat.opacity = sealOpened ? easeOutCubic(clamp((now - sealOpenMs - 2500) / 360)) : 0;
+      }
+      if (heroObjects.scribble) {
+        if (sealOpened && !phone && !reducedMotion) {
+          scribbleElapsed = (scribbleElapsed + dt) % 3.2;
+          const p = scribbleElapsed < 1.6 ? scribbleElapsed / 1.6 : 1 - (scribbleElapsed - 1.6) / 1.6;
+          heroObjects.scribble.draw(easeOutCubic(p));
+        } else {
+          heroObjects.scribble.draw(scribbleIntro);
+        }
+      }
+
+      // Drifting icons in Hero
+      for (const ic of driftingIcons) {
+        ic.mesh.position.y -= (0.2 * dtMs * ic.rand + 0.3);
+        ic.mesh.rotation.z += THREE.MathUtils.degToRad(dtMs * ic.rand * 0.03);
+        if (ic.mesh.position.y < -40) {
+          ic.mesh.position.y = H + 40;
+          ic.mesh.position.x = Math.random() * W;
+        }
+      }
+
+      // Project puncture hole to screen px
+      const holeWorld = new THREE.Vector3();
+      holeWorldAnchor.getWorldPosition(holeWorld);
+      holeWorld.project(cupCam);
+      const originX = (holeWorld.x * 0.5 + 0.5) * W;
+      const originY = (-holeWorld.y * 0.5 + 0.5) * H;
+
+      // Update Liquid particles
+      const U = 0.28 * H;
+      for (let i = 0; i < LIQ_COUNT; i++) {
+        if (!pourStarted) {
+          liqPos[i * 3] = originX + (3 + liqRand1[i] * 3) * U;
+          liqPos[i * 3 + 1] = originY + (3 + liqRand1[i] * 3) * U;
+        } else {
+          let x = liqPos[i * 3];
+          let y = liqPos[i * 3 + 1];
+          if (x > W * 2 || y - originY > 3 * U) {
+            x = originX;
+            y = originY;
+          }
+          const n = noise2(liqRand0[i] - 0.5 + now * 0.0002, liqRand1[i] - 0.5 + now * 0.0002) * 2 - 1;
+          x += n * 0.02 * U * k;
+          y += 0.06 * ((liqRand1[i] + 0.5) * 0.5) * U * k;
+          liqPos[i * 3] = x;
+          liqPos[i * 3 + 1] = y;
+        }
+      }
+      liqGeo.attributes.position.needsUpdate = true;
+
+      // Update Pearls & Fizz
+      for (let i = 0; i < PEARL_COUNT; i++) {
+        pPos[i * 3 + 1] -= pSpeed[i] * k * (H / 900);
+        pPos[i * 3] += Math.sin(now * 0.0012 + 20 * pRand[i]) * 0.25;
+        if (pPos[i * 3 + 1] < -20) {
+          pPos[i * 3 + 1] = H + 20;
+          pPos[i * 3] = Math.random() * W;
+        }
+      }
+      pearlsGeo.attributes.position.needsUpdate = true;
+
+      // Determine active views
+      let i1 = 0;
+      if (smoothPos >= secs[2].start) i1 = 2;
+      else if (smoothPos >= secs[1].start) i1 = 1;
+      const i2 = Math.min(2, i1 + 1);
+      const trans = i1 === i2 ? 0 : clamp((smoothPos + H - secs[i2].start) / H);
+
+      const renderHero = (i1 === 0 || (i2 === 0 && trans > 0) || i1 === 1);
+      const renderSec2 = (i1 === 1 || (i2 === 1 && trans > 0));
+      const renderSec3 = (i1 === 2 || (i2 === 2 && trans > 0));
+
+      // Render shared Pearls & Fizz
+      renderer.setRenderTarget(rtPearls);
+      renderer.setClearColor(0x000000, 0);
+      renderer.clear();
+      renderer.render(pearlsScene, pearlsCam);
+
+      // Render Liquid + Blur
+      if (renderHero || renderSec2) {
+        renderer.setRenderTarget(rtLiq);
+        renderer.setClearColor(0x000000, 0);
+        renderer.clear();
+        renderer.render(liqScene, liqCam);
+
+        blurMat.uniforms.tDiffuse.value = rtLiq.texture;
+        blurMat.uniforms.uDir.value.set(0.005, 0);
+        renderer.setRenderTarget(rtBlur);
+        renderer.render(blurScene, blurCam);
+
+        blurMat.uniforms.tDiffuse.value = rtBlur.texture;
+        blurMat.uniforms.uDir.value.set(0, 0.005);
+        renderer.setRenderTarget(rtLiq);
+        renderer.render(blurScene, blurCam);
+      }
+
+      // Render View 1: Hero
+      if (renderHero) {
+        renderer.setRenderTarget(rtHero);
+        renderer.setClearColor(COLORS.stage, 1);
+        renderer.clear();
+        renderer.render(heroScene, heroCam);
+        renderer.clearDepth();
+        renderer.render(cupScene, cupCam);
+
+        heroCompMat.uniforms.tScene.value = rtHero.texture;
+        heroCompMat.uniforms.tLiq.value = rtLiq.texture;
+        heroCompMat.uniforms.tPearls.value = rtPearls.texture;
+        heroCompMat.uniforms.tTrail.value = rtTrailA.texture;
+        heroCompMat.uniforms.uTime.value = now * 0.001;
+        heroCompMat.uniforms.uFoam.value = foam;
+        renderer.setRenderTarget(rtHeroComp);
+        renderer.render(heroCompScene, blurCam);
+      }
+
+      // Render View 2: BOBA HOURS BREWING
+      if (renderSec2) {
+        const sp2 = (smoothPos - secs[1].start) / secs[1].height;
+        const fit = sec2State.w / sec2State.h > W / H ? (W - 20) / sec2State.w : (H - 20) / sec2State.h;
+        const sc2 = 0.85 * fit;
+        sec2WordGroup.scale.setScalar(sc2);
+        sec2WordGroup.position.set(W * 0.5, H * (phone ? 0.8 : 0.5) + range(sp2, 0, 1, 280, -690), 0);
+
+        sec2State.T = lerp(sec2State.T, range(sp2, 0.07, 0.14, 0, 1, true), 0.07);
+        sec2State.Tbg = lerp(sec2State.Tbg, range(sp2, 0, 0.5, 0, 1, true), 0.07);
+        for (const m of sec2State.chars) {
+          m.material.uniforms.uT.value = sec2State.T;
+          m.material.uniforms.uTbg.value = sec2State.Tbg;
+          m.material.uniforms.uLiq.value = rtLiq.texture;
+        }
+        for (const ic of sec2State.icons) {
+          ic.mesh.position.y -= (0.2 * dtMs * ic.rand + 0.3);
+          ic.mesh.rotation.z += THREE.MathUtils.degToRad(dtMs * ic.rand * 0.03);
+          if (ic.mesh.position.y < -H) {
+            ic.mesh.position.y = H + 40;
+            ic.mesh.position.x = Math.random() * W;
+          }
+        }
+
+        renderer.setRenderTarget(rtSec2);
+        renderer.setClearColor(COLORS.ink, 1);
+        renderer.clear();
+        renderer.render(sec2Scene, sec2Cam);
+
+        sec2PostMat.uniforms.tSec2.value = rtSec2.texture;
+        sec2PostMat.uniforms.tPearls.value = rtPearls.texture;
+        sec2PostMat.uniforms.tTrail.value = rtTrailA.texture;
+        sec2PostMat.uniforms.uTime.value = now * 0.001;
+        renderer.setRenderTarget(rtSec2Post);
+        renderer.render(sec2PostScene, blurCam);
+      }
+
+      // Render View 3: PILE SPOONFULS SKY HIGHER
+      if (renderSec3) {
+        const sp3 = (smoothPos - secs[2].start) / secs[2].height;
+        const sc3 = !phone
+          ? (W - 400) / sec3State.w
+          : Math.min((W - 40) / sec3State.w, (H - 50) / sec3State.h) * 0.8;
+        sec3WordGroup.scale.setScalar(sc3);
+        const wParX = phone ? 0 : range(tiltX, -1, 1, 0.06 * H, -0.06 * H);
+        const wParY = phone ? 0 : range(tiltY, -1, 1, 0.0525 * H, -0.0525 * H);
+        const baseY3 = 0.25 * H + range(sp3, 0, 0.35, 200, 180) + range(sp3, 0.35, 1, 50, -400);
+        sec3WordGroup.position.x = lerp(sec3WordGroup.position.x, W * 0.5 + wParX, 0.035);
+        sec3WordGroup.position.y = lerp(sec3WordGroup.position.y, baseY3 + wParY, 0.035);
+
+        const wordRanges = [[0.10, 0.38], [0.12, 0.39], [0.14, 0.43], [0.27, 0.59]];
+        wordRanges.forEach(([a, b], idx) => {
+          const wt = range(sp3, a, b, 0, 1, true);
+          for (const m of sec3State.words[idx]) {
+            m.material.uniforms.uT.value = wt;
+            m.material.uniforms.uTime.value = now * 0.001;
+            m.material.uniforms.uPearls.value = rtPearls.texture;
+          }
+        });
+
+        // Phone scroll-driven topping spawn
+        if (phone && sp3 > 0) {
+          if (Math.abs(smoothPos - lastScrollYForToppings) >= 80) {
+            lastScrollYForToppings = smoothPos;
+            spawnTopping(W * (0.2 + Math.random() * 0.6), H * 0.12);
+          }
+        }
+
+        // Toppings physics
+        const Up = H / 4.56;
+        const grav = 5 * Up;
+        const maxVy = 2.2 * Up;
+        for (const t of toppings) {
+          if (!t.active) continue;
+          t.vy = Math.min(maxVy, t.vy + grav * dt);
+          t.x += t.vx * dt;
+          t.y += t.vy * dt;
+          t.spin = clamp(t.spin, -1, 1);
+          t.angle += t.spin * dt;
+          if (t.y + t.rad > H) {
+            t.y = H - t.rad;
+            t.vy *= -0.05;
+            t.vx *= 0.9;
+            t.spin *= 0.85;
+          }
+          if (t.x < -0.25 * W) { t.x = -0.25 * W; t.vx *= -0.5; }
+          if (t.x > 1.25 * W) { t.x = 1.25 * W; t.vx *= -0.5; }
+        }
+        // 3 relaxation passes
+        for (let pass = 0; pass < 3; pass++) {
+          for (let i = 0; i < toppings.length; i++) {
+            const a = toppings[i];
+            if (!a.active) continue;
+            for (let j = i + 1; j < toppings.length; j++) {
+              const b = toppings[j];
+              if (!b.active) continue;
+              const dx = b.x - a.x, dy = b.y - a.y;
+              const minD = a.rad + b.rad;
+              const d2 = dx * dx + dy * dy;
+              if (d2 < minD * minD && d2 > 0.0001) {
+                const d = Math.sqrt(d2);
+                const nx = dx / d, ny = dy / d;
+                const overlap = (minD - d) * 0.5;
+                a.x -= nx * overlap; a.y -= ny * overlap;
+                b.x += nx * overlap; b.y += ny * overlap;
+                const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+                const sep = rvx * nx + rvy * ny;
+                if (sep < 0) {
+                  const imp = -sep * 0.5;
+                  a.vx -= nx * imp; a.vy -= ny * imp;
+                  b.vx += nx * imp; b.vy += ny * imp;
+                  a.spin += (Math.random() - 0.5) * 0.2;
+                  b.spin += (Math.random() - 0.5) * 0.2;
+                }
+              }
+            }
+          }
+        }
+        for (const t of toppings) {
+          if (!t.active) continue;
+          const sc = easeOutBack(clamp((now - t.spawnMs) / 200));
+          t.mesh.position.set(t.x, t.y, 4);
+          t.mesh.rotation.z = t.angle;
+          t.mesh.scale.setScalar(sc);
+        }
+
+        renderer.setRenderTarget(rtSec3);
+        renderer.setClearColor(COLORS.lilac, 1);
+        renderer.clear();
+        renderer.render(sec3Scene, sec3Cam);
+      }
+
+      // Final screen composite
+      const views = [rtHeroComp.texture, rtSec2Post.texture, rtSec3.texture];
+      finalMat.uniforms.tView1.value = views[i1];
+      finalMat.uniforms.tView2.value = views[i2];
+      finalMat.uniforms.uTrans.value = trans;
+      finalMat.uniforms.uTime.value = now * 0.001;
+      finalMat.uniforms.uVel.value = scrollVelocity;
+      finalMat.uniforms.uInitScale.value = lerp(1.04, 1.0, init);
+
+      renderer.setRenderTarget(null);
+      renderer.render(finalScene, blurCam);
+    }
+  </script>
+</body>
+</html>

@@ -6,6 +6,7 @@ export interface CaseStudy {
   challenge: string;
   solution: string;
   image?: string;
+  previewUrl?: string;
   deliverables: string[];
   stack: string[];
   metrics: { label: string; value: string }[];
@@ -13,27 +14,28 @@ export interface CaseStudy {
 
 export const PROJECTS: CaseStudy[] = [
   {
-    id: 'cine-ad',
-    tag: 'creative ads & video',
-    title: 'Commercial Key Visual & Ad Production Suite',
+    id: 'pearl-tea',
+    tag: 'interactive webgl // made by f0undr',
+    title: 'Pearl Tea: 3D WebGL Boba Experience',
     summary:
-      'Crafted 4K commercial video cutdowns, studio lighting setups, and key visual poster suites for broadcast, social ads, and retail point-of-sale.',
+      'Engineered by f0undr — a single-file Three.js r170 WebGL showcase featuring a top-down 3D boba cup, interactive straw seal punch, metaball liquid pour, custom GLSL typography, and physics-driven toppings.',
     challenge:
-      'Produce a unified commercial campaign across 4K video spots, retail point-of-sale prints, and social cutdowns with zero visual degradation across aspect ratios.',
+      'Render a tactile, three-section interactive brand experience inside a single fixed WebGL canvas with linear half-float lighting, Voronoi foam dissolve, wavy scroll wipes, and responsive desktop/portrait choreography.',
     solution:
-      'Engineered an end-to-end physical and 3D lighting pipeline in Cinema 4D and DaVinci Resolve, delivering simultaneous 16:9 broadcast masters, 9:16 vertical cuts, and 300 DPI full-bleed print assets.',
-    image: '/images/posters/poster-audio-studio.jpg',
+      'Built a custom multi-pass Three.js r170 pipeline combining a 35k-vertex GLB cup with PMREM environment lighting, 1,000-particle blurred metaball liquid, simplex-noise GLSL glyph shaders, and 2D circle-relaxation topping physics.',
+    image: '/images/work/pearl-tea.jpg',
+    previewUrl: '/pearl-tea.html',
     deliverables: [
-      '4K Cinema Trailer',
-      'Studio Lighting Master',
-      'Billboard Key Visuals',
-      'Social Cutdowns',
+      'Three.js r170 WebGL Canvas',
+      'GLB Cup & Straw Seal Animation',
+      'Metaball Tea & Pearl Shader',
+      '3-Section Scroll Choreography',
     ],
-    stack: ['Cinema 4D', 'DaVinci Resolve', 'Commercial Food Styling', 'Color Grading'],
+    stack: ['Three.js r170', 'GLSL Shaders', 'WebGL2', '2D Physics'],
     metrics: [
-      { label: 'Master Resolution', value: '4K / 60fps' },
-      { label: 'Print Quality', value: '300 DPI CMYK' },
-      { label: 'Aspect Formats', value: '16:9 · 9:16 · 4:5' },
+      { label: 'Render Pipeline', value: 'Half-Float Linear' },
+      { label: 'Liquid Particles', value: '1,000 + Blur' },
+      { label: 'Live Preview', value: 'Interactive 3D' },
     ],
   },
   {

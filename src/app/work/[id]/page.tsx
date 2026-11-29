@@ -61,9 +61,45 @@ export default function ProjectDetailPage({ params }: PageProps) {
             <p className="text-text-secondary text-base mt-4 leading-relaxed">
               {project.summary}
             </p>
+            {project.previewUrl && (
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href={project.previewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3 rounded-full text-xs font-semibold bg-accent text-bg hover:bg-white hover:text-black transition-all font-mono inline-flex items-center gap-2 shadow-[0_0_20px_rgba(0,240,255,0.25)]"
+                >
+                  <span>launch full-screen live preview</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
+            )}
           </div>
 
-          {project.image && (
+          {project.previewUrl ? (
+            <div className="mb-10">
+              <div className="flex items-center justify-between mb-3 text-xs font-mono text-text-muted">
+                <span>interactive webgl preview // click straw or scroll inside frame</span>
+                <a
+                  href={project.previewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent hover:underline inline-flex items-center gap-1"
+                >
+                  <span>open standalone</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+              <div className="relative rounded-2xl overflow-hidden aspect-[16/9] border border-accent/40 bg-[#1B0B04] shadow-2xl">
+                <iframe
+                  src={project.previewUrl}
+                  title={`${project.title} Live Preview`}
+                  className="w-full h-full border-0"
+                  allow="fullscreen"
+                />
+              </div>
+            </div>
+          ) : project.image && (
             <div className="relative rounded-2xl overflow-hidden aspect-[16/9] mb-10 border border-border-subtle bg-black shadow-2xl">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
