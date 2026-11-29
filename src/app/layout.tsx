@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import CookieConsent from '@/components/CookieConsent';
+import FirewallGuard from '@/components/FirewallGuard';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -215,6 +216,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-bg text-text-primary antialiased selection:bg-accent-subtle selection:text-accent">
+        <FirewallGuard siteId="founderteam-main" />
         {children}
         <CookieConsent />
       </body>
