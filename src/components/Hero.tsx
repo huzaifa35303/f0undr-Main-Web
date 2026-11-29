@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowUpRight, Cpu, Layers, Sparkles } from 'lucide-react';
+import SubscribeBar from '@/components/SubscribeBar';
 
 export default function Hero() {
   return (
@@ -55,6 +56,10 @@ export default function Hero() {
             <span>selected works</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
+        </div>
+
+        <div className="mt-6 flex w-full justify-center">
+          <SubscribeBar siteId="founderteam-main" sourceSite="f0undrteam.site" />
         </div>
 
         {/* Quick capability pillars summary */}
