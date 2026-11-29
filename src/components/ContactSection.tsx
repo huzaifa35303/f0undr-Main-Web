@@ -23,7 +23,7 @@ export default function ContactSection() {
             Initiate your project or reach us directly.
           </h2>
           <p className="text-text-secondary mt-4 text-base leading-relaxed">
-            All project commissions, bespoke engineering, and creative orders are processed through our dedicated Order Portal. For direct discussions, reach us via WhatsApp, Discord, Email, or direct phone call.
+            All project commissions, bespoke engineering, and creative orders are processed through our dedicated Order Portal. For the fastest direct response, reach us via Phone Call, WhatsApp, or Discord (email is checked infrequently).
           </p>
           <div className="flex flex-wrap items-center gap-3 mt-5">
             <a
@@ -117,7 +117,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <span className="text-[11px] font-mono text-emerald-400 uppercase tracking-wider block">
-                    instant messaging
+                    preferred // instant messaging
                   </span>
                   <h4 className="text-lg font-bold text-text-primary group-hover:text-emerald-300 transition-standard">
                     WhatsApp
@@ -144,7 +144,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <span className="text-[11px] font-mono text-accent uppercase tracking-wider block">
-                    voice dispatch
+                    preferred // voice dispatch
                   </span>
                   <h4 className="text-lg font-bold text-text-primary group-hover:text-accent transition-standard">
                     Direct Phone Call
@@ -171,7 +171,7 @@ export default function ContactSection() {
                   </div>
                   <div>
                     <span className="text-[11px] font-mono text-indigo-400 uppercase tracking-wider block">
-                      developer direct
+                      preferred // developer direct
                     </span>
                     <h4 className="text-lg font-bold text-text-primary">
                       Discord
@@ -216,8 +216,8 @@ export default function ContactSection() {
                   <Mail className="w-6 h-6" />
                 </div>
                 <div>
-                  <span className="text-[11px] font-mono text-accent uppercase tracking-wider block">
-                    official inbox
+                  <span className="text-[11px] font-mono text-text-muted uppercase tracking-wider block">
+                    secondary // rarely monitored
                   </span>
                   <h4 className="text-lg font-bold text-text-primary group-hover:text-accent transition-standard">
                     Email Dispatch
@@ -225,8 +225,8 @@ export default function ContactSection() {
                   <p className="text-xs text-text-secondary mt-1 font-mono">
                     hello@f0undrteam.site
                   </p>
-                  <span className="text-[11px] text-text-muted mt-2 block font-mono">
-                    Direct backup: huzaifa.f0undr@gmail.com
+                  <span className="text-[11px] text-text-muted mt-2 block">
+                    Not monitored live — use Phone Call, WhatsApp, or Discord for fastest reply.
                   </span>
                 </div>
               </div>
