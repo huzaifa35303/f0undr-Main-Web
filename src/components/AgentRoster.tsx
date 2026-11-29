@@ -91,7 +91,7 @@ export default function AgentRoster() {
     { key: 'creative', label: 'creative & media' },
     { key: 'growth', label: 'growth & seo' },
     { key: 'gaming', label: 'gaming' },
-    { key: 'security', label: 'security & rea' },
+    { key: 'security', label: 'security & REA' },
   ];
 
   const filteredAgents =

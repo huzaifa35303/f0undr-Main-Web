@@ -85,7 +85,7 @@ export default function Footer() {
               </li>
               <li>
                 <a href="#capabilities" className="hover:text-accent transition-standard">
-                  rea security audits
+                  REA security audits
                 </a>
               </li>
             </ul>

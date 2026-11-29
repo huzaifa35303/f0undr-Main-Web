@@ -161,7 +161,7 @@ export default function CapabilitiesBento() {
             <div className="max-w-2xl">
               <div className="flex items-center gap-2 text-accent mb-2">
                 <Binary className="w-5 h-5" />
-                <span className="text-xs font-mono lowercase">deep tech & security (rea)</span>
+                <span className="text-xs font-mono">deep tech &amp; security (REA)</span>
               </div>
               <h3 className="text-xl font-semibold text-text-primary">
                 Binary analysis, reverse engineering & security audit

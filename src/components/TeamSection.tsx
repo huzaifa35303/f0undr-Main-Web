@@ -99,10 +99,10 @@ export default function TeamSection() {
                   </span>
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-bold text-text-primary">
-                  {founder.name}{' '}
+                  {founder.name}
                   {founder.alias && (
                     <span className="font-mono text-accent text-lg sm:text-xl font-semibold">
-                      ({founder.alias})
+                      {` (${founder.alias})`}
                     </span>
                   )}
                 </h3>
