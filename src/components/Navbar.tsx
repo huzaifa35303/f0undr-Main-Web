@@ -78,6 +78,7 @@ export default function Navbar() {
     { label: 'work', href: '#work' },
     { label: 'architecture', href: '#architecture' },
     { label: 'estimator', href: '#estimator' },
+    { label: 'team', href: '#team' },
   ];
 
   useEffect(() => {
@@ -91,7 +92,7 @@ export default function Navbar() {
         setScrollProgress(progress);
       }
 
-      const sections = ['capabilities', 'agents', 'work', 'architecture', 'estimator'];
+      const sections = ['capabilities', 'agents', 'work', 'architecture', 'estimator', 'team'];
       const scrollPos = scrollY + 200;
       for (const section of sections) {
         const el = document.getElementById(section);

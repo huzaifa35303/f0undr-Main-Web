@@ -8,6 +8,7 @@ import AgentRoster from '@/components/AgentRoster';
 import ArchitectureGraph from '@/components/ArchitectureGraph';
 import CaseStudies from '@/components/CaseStudies';
 import ProjectCalculator from '@/components/ProjectCalculator';
+import TeamSection from '@/components/TeamSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
 
@@ -24,6 +25,7 @@ export default function Home() {
         <ArchitectureGraph />
         <CaseStudies />
         <ProjectCalculator />
+        <TeamSection />
         <ContactSection />
       </main>
       <Footer />
