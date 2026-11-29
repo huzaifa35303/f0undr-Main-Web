@@ -74,7 +74,7 @@ export default function RefundPage() {
               2. Cancellation Procedure
             </h2>
             <p className="text-xs mb-2">
-              Clients may cancel at any time with 7 days written notice to <a href="mailto:huzaifa.f0undr@gmail.com" className="text-accent underline font-mono">huzaifa.f0undr@gmail.com</a>.
+              Clients may cancel at any time with 7 days written notice to <a href="mailto:hello@f0undrteam.site?cc=huzaifa.f0undr@gmail.com&subject=Project%20Cancellation%20Notice" className="text-accent underline font-mono">hello@f0undrteam.site</a>.
             </p>
             <p className="text-xs">
               All approved assets and work-in-progress code produced up to the cancellation date are packaged and transferred to client ownership immediately.

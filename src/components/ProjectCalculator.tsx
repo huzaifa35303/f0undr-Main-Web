@@ -179,7 +179,9 @@ export default function ProjectCalculator() {
                   </div>
                   <div className="flex justify-between">
                     <span>engineering & media</span>
-                    <span className="text-accent">week 2-{Math.max(2, estimatedWeeks - 1)}</span>
+                    <span className="text-accent">
+                      {estimatedWeeks <= 3 ? 'week 2' : `week 2-${estimatedWeeks - 1}`}
+                    </span>
                   </div>
                   <div className="flex justify-between">
                     <span>qa & release</span>

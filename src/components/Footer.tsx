@@ -192,7 +192,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="pt-8 border-t border-border-subtle flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-text-muted">
           <div>
-            &copy; {new Date().getFullYear()} f0undr Agency. All rights reserved.
+            {`© ${new Date().getFullYear()} f0undr Agency. All rights reserved.`}
           </div>
           <div className="flex flex-wrap items-center gap-6">
             <Link href="/privacy" className="hover:text-accent transition-standard">

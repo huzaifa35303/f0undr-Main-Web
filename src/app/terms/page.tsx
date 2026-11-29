@@ -120,7 +120,7 @@ export default function TermsPage() {
               We send direct communications only in response to explicit project inquiries or active contracts. We never send unsolicited mass marketing emails.
             </p>
             <p className="text-xs leading-relaxed">
-              You can instantly opt out or unsubscribe from any communication by clicking the unsubscribe link in our correspondence or emailing <a href="mailto:huzaifa.f0undr@gmail.com?subject=Unsubscribe" className="text-accent underline font-mono">huzaifa.f0undr@gmail.com</a> with the subject line <strong>&quot;Unsubscribe&quot;</strong>.
+              You can instantly opt out or unsubscribe from any communication by clicking the unsubscribe link in our correspondence or emailing <a href="mailto:hello@f0undrteam.site?cc=huzaifa.f0undr@gmail.com&subject=Unsubscribe" className="text-accent underline font-mono">hello@f0undrteam.site</a> with the subject line <strong>&quot;Unsubscribe&quot;</strong>.
             </p>
           </section>
 
@@ -131,7 +131,7 @@ export default function TermsPage() {
             </h2>
             <div className="text-xs font-mono space-y-1 text-text-secondary">
               <p><strong className="text-text-primary">Operating Agency:</strong> f0undr Studio (Directed by M. Huzaifa)</p>
-              <p><strong className="text-text-primary">Contact Email:</strong> <a href="mailto:hello@f0undrteam.site?cc=huzaifa.f0undr@gmail.com" className="text-accent underline">hello@f0undrteam.site</a> / <a href="mailto:huzaifa.f0undr@gmail.com" className="text-accent underline">huzaifa.f0undr@gmail.com</a></p>
+              <p><strong className="text-text-primary">Contact Email:</strong> <a href="mailto:hello@f0undrteam.site?cc=huzaifa.f0undr@gmail.com" className="text-accent underline">hello@f0undrteam.site</a></p>
               <p><strong className="text-text-primary">Primary Domain:</strong> <a href="https://f0undrteam.site/" target="_blank" rel="noopener noreferrer" className="text-accent underline">f0undrteam.site</a></p>
               <p><strong className="text-text-primary">Governing Law:</strong> Governed by the laws of the Islamic Republic of Pakistan and resolved via binding International Commercial Arbitration where applicable.</p>
             </div>
@@ -139,7 +139,7 @@ export default function TermsPage() {
 
           {/* Contact */}
           <div className="pt-4 text-xs font-mono text-text-muted">
-            For contractual inquiries and terms verification, contact us at <a href="mailto:huzaifa.f0undr@gmail.com" className="text-accent underline font-mono">huzaifa.f0undr@gmail.com</a>.
+            For contractual inquiries and terms verification, contact us at <a href="mailto:hello@f0undrteam.site?cc=huzaifa.f0undr@gmail.com" className="text-accent underline font-mono">hello@f0undrteam.site</a>.
           </div>
 
         </div>
