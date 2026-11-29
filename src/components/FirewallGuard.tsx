@@ -66,9 +66,12 @@ export default function FirewallGuard({ siteId = 'founderteam-main' }: { siteId?
 
     checkAccess();
     const interval = setInterval(checkAccess, 10000);
+    const onCheckNow = () => checkAccess();
+    window.addEventListener('f0undr:check-firewall', onCheckNow);
     return () => {
       active = false;
       clearInterval(interval);
+      window.removeEventListener('f0undr:check-firewall', onCheckNow);
     };
   }, [siteId]);
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import SubscribeBar from '@/components/SubscribeBar';
 
 export default function Footer() {
   return (
@@ -22,6 +23,7 @@ export default function Footer() {
             <div className="mt-4 text-[11px] font-mono text-text-muted">
               operating globally // continuous deployment
             </div>
+            <SubscribeBar siteId="founderteam-main" sourceSite="f0undrteam.site" />
           </div>
 
           {/* Capabilities Col */}
