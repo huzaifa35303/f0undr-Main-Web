@@ -15,6 +15,14 @@ interface NetworkSite {
 
 const NETWORK_SITES: NetworkSite[] = [
   {
+    title: 'f0undr Store',
+    category: 'apks, exes, games & blog',
+    description: 'Google Play-style release hub for Android APKs, Windows EXEs, games, web apps & devlogs.',
+    href: 'https://store.f0undrteam.site/',
+    isExternal: true,
+    status: 'live',
+  },
+  {
     title: 'f0undr Order Portal',
     category: 'bespoke commissions',
     description: 'Commission custom websites, mobile apps, games, cinematic videos & AI systems.',

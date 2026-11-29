@@ -89,7 +89,7 @@ export default function AgentRoster() {
     { key: 'all', label: 'all agents' },
     { key: 'engineering', label: 'engineering' },
     { key: 'creative', label: 'creative & media' },
-    { key: 'growth', label: 'growth & seo' },
+    { key: 'growth', label: 'growth & SEO' },
     { key: 'gaming', label: 'gaming' },
     { key: 'security', label: 'security & REA' },
   ];
@@ -121,7 +121,7 @@ export default function AgentRoster() {
               key={div.key}
               type="button"
               onClick={() => setSelectedDivision(div.key)}
-              className={`px-4 py-2 rounded-full text-xs font-mono transition-standard lowercase ${
+              className={`px-4 py-2 rounded-full text-xs font-mono transition-standard ${
                 selectedDivision === div.key
                   ? 'bg-accent text-bg font-semibold'
                   : 'bg-bg-card border border-border-subtle text-text-secondary hover:text-text-primary hover:border-border-strong'
