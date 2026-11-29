@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { BlockRule, CORS_HEADERS, readBlocklist, writeBlocklist } from '@/lib/blocklistStore';
+import { BlockRule, CORS_HEADERS, detectRuleType, normalizePhone, readBlocklist, writeBlocklist } from '@/lib/blocklistStore';
 
 export async function OPTIONS() {
   return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
@@ -16,8 +16,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const type: 'ip' | 'email' =
-      payload?.type === 'email' || value.includes('@') ? 'email' : 'ip';
+    const type = detectRuleType(value, payload?.type);
+    const normalizedValue = type === 'phone' ? normalizePhone(value) : value;
     const sites: string[] =
       Array.isArray(payload?.sites) && payload.sites.length > 0
         ? payload.sites
@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
     const entry: BlockRule = {
       id: `blk-${Date.now()}`,
       type,
-      value,
+      value: normalizedValue,
       sites,
       reason: String(payload?.reason || 'Blocked by administrator').trim(),
       blockedBy: String(payload?.blockedBy || 'API'),
@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
     };
 
     const items = await readBlocklist();
-    const nextItems = [entry, ...items.filter((i) => !(i.type === type && i.value === value))];
+    const nextItems = [entry, ...items.filter((i) => !(i.type === type && i.value === normalizedValue))];
     await writeBlocklist(nextItems);
 
     return NextResponse.json({ ok: true, item: entry, items: nextItems }, { headers: CORS_HEADERS });

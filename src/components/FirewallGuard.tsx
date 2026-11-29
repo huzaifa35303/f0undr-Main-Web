@@ -5,7 +5,7 @@ import { ShieldAlert, Lock, Globe } from 'lucide-react';
 
 interface BlockRule {
   id: string;
-  type: 'ip' | 'email';
+  type: 'ip' | 'email' | 'phone';
   value: string;
   sites: string[];
   reason: string;
@@ -35,11 +35,15 @@ export default function FirewallGuard({ siteId = 'founderteam-main' }: { siteId?
           typeof window !== 'undefined'
             ? localStorage.getItem('f0undr_user_email') || ''
             : '';
+        const phone =
+          typeof window !== 'undefined'
+            ? localStorage.getItem('f0undr_user_phone') || ''
+            : '';
 
         const apiBase = getAdminApiBase();
-        // Check local/socket IP + email first
+        // Check local/socket IP + email + phone first
         const res = await fetch(
-          `${apiBase}/api/blocklist/check?site=${encodeURIComponent(siteId)}&email=${encodeURIComponent(email)}`
+          `${apiBase}/api/blocklist/check?site=${encodeURIComponent(siteId)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}`
         );
         const data = await res.json();
         if (active && data?.blocked && data.rule) {
@@ -52,7 +56,7 @@ export default function FirewallGuard({ siteId = 'founderteam-main' }: { siteId?
         const ipData = await ipRes.json();
         if (ipData?.ip) {
           const pubCheck = await fetch(
-            `${apiBase}/api/blocklist/check?site=${encodeURIComponent(siteId)}&ip=${encodeURIComponent(ipData.ip)}&email=${encodeURIComponent(email)}`
+            `${apiBase}/api/blocklist/check?site=${encodeURIComponent(siteId)}&ip=${encodeURIComponent(ipData.ip)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}`
           );
           const pubData = await pubCheck.json();
           if (active && pubData?.blocked && pubData.rule) {
@@ -183,6 +187,14 @@ export default function FirewallGuard({ siteId = 'founderteam-main' }: { siteId?
             {blockedState.rule.type === 'email' && (
               <div className="flex items-center justify-between">
                 <span className="text-gray-400">Blocked email</span>
+                <span className="font-mono text-sm font-semibold text-red-400">
+                  {blockedState.rule.value}
+                </span>
+              </div>
+            )}
+            {blockedState.rule.type === 'phone' && (
+              <div className="flex items-center justify-between">
+                <span className="text-gray-400">Blocked phone</span>
                 <span className="font-mono text-sm font-semibold text-red-400">
                   {blockedState.rule.value}
                 </span>

@@ -3,12 +3,24 @@ import path from 'node:path';
 
 export interface BlockRule {
   id: string;
-  type: 'ip' | 'email';
+  type: 'ip' | 'email' | 'phone';
   value: string;
   sites: string[];
   reason: string;
   blockedBy: string;
   createdAt: string;
+}
+
+export function normalizePhone(raw: string): string {
+  return raw.replace(/[^\d+]/g, '').replace(/^00/, '+');
+}
+
+export function detectRuleType(value: string, explicitType?: string): 'ip' | 'email' | 'phone' {
+  if (explicitType === 'email' || value.includes('@')) return 'email';
+  if (explicitType === 'phone') return 'phone';
+  const digits = value.replace(/\D/g, '');
+  if (!value.includes('.') && digits.length >= 7) return 'phone';
+  return 'ip';
 }
 
 const TMP_FILE = path.join('/tmp', 'f0undr-blocklist.json');

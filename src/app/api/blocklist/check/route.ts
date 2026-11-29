@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { CORS_HEADERS, readBlocklist } from '@/lib/blocklistStore';
+import { CORS_HEADERS, normalizePhone, readBlocklist } from '@/lib/blocklistStore';
 
 export async function OPTIONS() {
   return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
@@ -14,6 +14,7 @@ export async function GET(req: NextRequest) {
 
   const ip = req.nextUrl.searchParams.get('ip')?.trim() || detectedIp;
   const email = req.nextUrl.searchParams.get('email')?.trim().toLowerCase() || '';
+  const phone = normalizePhone(req.nextUrl.searchParams.get('phone')?.trim() || '');
   const site = req.nextUrl.searchParams.get('site')?.trim() || '';
 
   const items = await readBlocklist();
@@ -22,6 +23,7 @@ export async function GET(req: NextRequest) {
     if (!siteMatch) return false;
     if (item.type === 'ip' && (item.value === ip || item.value === detectedIp)) return true;
     if (email && item.type === 'email' && item.value.toLowerCase() === email) return true;
+    if (phone && item.type === 'phone' && normalizePhone(item.value) === phone) return true;
     return false;
   });
 
