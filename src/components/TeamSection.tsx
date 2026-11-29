@@ -36,6 +36,13 @@ const TEAM_MEMBERS: TeamMember[] = [
     focus: 'Global studio operations, cross-functional delivery pipelines, and client engagement execution.',
   },
   {
+    name: 'Ayyan Malik',
+    role: 'Chief Technology & Information Officer (CTO / CIO)',
+    badge: 'cto / cio // technology',
+    initials: 'AM',
+    focus: 'Enterprise technology architecture, information systems security, and scalable infrastructure strategy.',
+  },
+  {
     name: 'Rana Ayyan Azeem',
     role: 'Senior Staff',
     badge: 'senior staff',
@@ -109,7 +116,7 @@ export default function TeamSection() {
         </div>
 
         {/* Leadership & Core Staff Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {leadership.map((member) => (
             <div
               key={member.name}
