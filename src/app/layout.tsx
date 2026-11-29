@@ -117,7 +117,7 @@ export default function RootLayout({
           height: 512,
         },
         image: 'https://f0undrteam.site/og-image.svg',
-        email: 'hello@f0undrteam.site',
+        email: 'huzaifa.f0undr@gmail.com',
         telephone: '+923446789261',
         founder: {
           '@type': 'Person',

@@ -206,27 +206,27 @@ export default function ContactSection() {
               </span>
             </div>
 
-            {/* Email Card */}
+            {/* Email Card (Optional / Not Recommended) */}
             <a
-              href="mailto:hello@f0undrteam.site?cc=huzaifa.f0undr@gmail.com"
-              className="glass-panel p-6 rounded-2xl border-border-subtle hover:border-accent/50 hover:bg-accent/5 transition-all duration-300 group flex items-start justify-between"
+              href="mailto:huzaifa.f0undr@gmail.com"
+              className="glass-panel p-6 rounded-2xl border-border-subtle hover:border-border-strong transition-all duration-300 group flex items-start justify-between opacity-85"
             >
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-accent-subtle border border-accent/30 flex items-center justify-center text-accent shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-bg-subtle border border-border-subtle flex items-center justify-center text-text-muted shrink-0">
                   <Mail className="w-6 h-6" />
                 </div>
                 <div>
                   <span className="text-[11px] font-mono text-text-muted uppercase tracking-wider block">
-                    secondary // rarely monitored
+                    optional // not checked regularly
                   </span>
                   <h4 className="text-lg font-bold text-text-primary group-hover:text-accent transition-standard">
-                    Email Dispatch
+                    Email (Optional)
                   </h4>
                   <p className="text-xs text-text-secondary mt-1 font-mono">
-                    hello@f0undrteam.site
+                    huzaifa.f0undr@gmail.com
                   </p>
                   <span className="text-[11px] text-text-muted mt-2 block">
-                    Not monitored live — use Phone Call, WhatsApp, or Discord for fastest reply.
+                    Not recommended for inquiries — Gmail is rarely checked. Please use WhatsApp, Phone Call, or Discord.
                   </span>
                 </div>
               </div>

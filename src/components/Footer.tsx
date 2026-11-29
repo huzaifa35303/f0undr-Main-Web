@@ -161,8 +161,8 @@ export default function Footer() {
                 </span>
               </li>
               <li>
-                <a href="mailto:hello@f0undrteam.site?cc=huzaifa.f0undr@gmail.com" className="hover:text-accent transition-standard font-mono block">
-                  hello@f0undrteam.site
+                <a href="mailto:huzaifa.f0undr@gmail.com" className="hover:text-accent transition-standard font-mono block text-text-muted">
+                  huzaifa.f0undr@gmail.com (optional)
                 </a>
               </li>
               <li className="pt-1 flex items-center gap-3">
@@ -207,7 +207,7 @@ export default function Footer() {
             <Link href="/cookie-policy" className="hover:text-accent transition-standard">
               cookie policy
             </Link>
-            <a href="mailto:hello@f0undrteam.site?cc=huzaifa.f0undr@gmail.com&subject=Data%20Deletion%20Request" className="hover:text-accent transition-standard">
+            <a href="mailto:huzaifa.f0undr@gmail.com?subject=Data%20Deletion%20Request" className="hover:text-accent transition-standard">
               request data deletion
             </a>
           </div>
