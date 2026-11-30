@@ -43,6 +43,7 @@ export default function SubscribeBar({
         setMessage(data?.error || 'Could not subscribe.');
         return;
       }
+      localStorage.setItem('f0undr_subscribed', '1');
       setStatus('done');
       setMessage('Subscribed. We will keep you updated.');
       setEmail('');
@@ -54,7 +55,10 @@ export default function SubscribeBar({
 
   return (
     <div className="mt-5 max-w-sm">
-      <div className="mb-2 text-xs font-medium text-text-primary">Subscribe us</div>
+      <div className="mb-1 text-xs font-medium text-text-primary">Subscribe us</div>
+      <p className="mb-2 text-[11px] text-text-muted">
+        Gentle updates on new releases — no spam.
+      </p>
       <form onSubmit={handleSubscribe} className="flex items-center gap-2">
         <input
           type="email"
