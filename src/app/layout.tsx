@@ -1,29 +1,19 @@
 import type { Metadata } from 'next';
 import CookieConsent from '@/components/CookieConsent';
 import FirewallGuard from '@/components/FirewallGuard';
+import { SEO_KEYWORDS } from '@/data/seoKeywords';
 import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://f0undrteam.site'),
   title: {
-    default: 'f0undr | Bespoke Software, Games & Creative Studio',
+    default: 'f0undr | Bespoke Software, AI Agents, 3D WebGL & Games Studio',
     template: '%s | f0undr',
   },
   description:
-    'Custom Software · Mobile Apps · 2D/3D Games · Cinematic Video Ads · Autonomous AI Systems · Anti-Bot Scrapers · REA Security. Commission bespoke engineering by f0undr. Directed by M. Huzaifa.',
-  keywords: [
-    'f0undr',
-    'f0undr team',
-    'f0undr agency',
-    'f0undr studio',
-    'bespoke software development',
-    'custom mobile apps',
-    'game development studio',
-    'cinematic video advertising',
-    'autonomous AI systems',
-    'M. Huzaifa',
-  ],
-  authors: [{ name: 'M. Huzaifa — f0undr Core', url: 'https://f0undrteam.site' }],
+    'Custom Software · Cross-Platform Apps · Three.js 3D WebGL · 2D/3D Games · Autonomous AI Agents & MCP · REA Security. Directed by Founder Muhammad Huzaifa Zahid (f0undr).',
+  keywords: SEO_KEYWORDS,
+  authors: [{ name: 'Muhammad Huzaifa Zahid (f0undr)', url: 'https://f0undrteam.site' }],
   creator: 'f0undr',
   publisher: 'f0undr Global',
   applicationName: 'f0undr',
@@ -122,7 +112,58 @@ export default function RootLayout({
         telephone: '+923446789261',
         founder: {
           '@type': 'Person',
-          name: 'M. Huzaifa',
+          name: 'Muhammad Huzaifa Zahid',
+          alternateName: ['M. Huzaifa', 'f0undr'],
+          jobTitle: 'Founder & Lead Architect',
+        },
+        employee: [
+          {
+            '@type': 'Person',
+            name: 'Muhammad Huzaifa Zahid',
+            alternateName: 'f0undr',
+            jobTitle: 'Founder & Lead Architect',
+          },
+          {
+            '@type': 'Person',
+            name: 'Rai Abdul Rehman',
+            jobTitle: 'Chief Financial Officer (CFO)',
+          },
+          {
+            '@type': 'Person',
+            name: 'Rao Muhammad Ammar Asim',
+            jobTitle: 'Chief Operating Officer (COO)',
+          },
+          {
+            '@type': 'Person',
+            name: 'Ayyan Malik',
+            jobTitle: 'Chief Technology & Information Officer (CTO / CIO)',
+          },
+          {
+            '@type': 'Person',
+            name: 'Rana Ayyan Azeem',
+            jobTitle: 'Senior Staff',
+          },
+          {
+            '@type': 'Person',
+            name: 'Muhammad Hassaan Kaleem',
+            jobTitle: 'Team Lead / Supervisor',
+          },
+        ],
+        knowsAbout: [
+          'Bespoke Software Engineering',
+          'Autonomous AI Agents & Model Context Protocol (MCP)',
+          'Three.js r170 & WebGL2 Interactive 3D Websites',
+          'Cross-Platform Desktop & Mobile Applications',
+          'Godot 4 & WebAssembly Game Development',
+          'REA Binary Inspection & Security Hardening',
+          '4K Commercial Video & Key Visual Production',
+        ],
+        contactPoint: {
+          '@type': 'ContactPoint',
+          telephone: '+923446789261',
+          contactType: 'customer service',
+          availableLanguage: ['English', 'Urdu'],
+          url: 'https://f0undrteam.site/contact',
         },
         sameAs: [
           'https://order.f0undrteam.site/',
@@ -210,6 +251,7 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="alternate" type="text/plain" title="LLMs.txt AI Manifest" href="/llms.txt" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

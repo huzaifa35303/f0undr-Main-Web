@@ -1,0 +1,50 @@
+# f0undr (f0undr Studio)
+
+> f0undr is a global bespoke software engineering, autonomous AI systems, 3D WebGL, cross-platform desktop/mobile app, game development, and commercial creative production agency.
+
+- Canonical Website: https://f0undrteam.site/
+- Order Portal (Commissions): https://order.f0undrteam.site/
+- AI Platform: https://ai.f0undrteam.site/
+- ShareIdeas Board: https://shareideas.f0undrteam.site/
+
+## Leadership & Core Team
+
+- **Muhammad Huzaifa Zahid (`f0undr`)** — Founder & Lead Architect (Agency direction, full-stack systems architecture, autonomous AI workflows, and commercial creative direction)
+- **Rai Abdul Rehman** — Chief Financial Officer (CFO) (Financial strategy, milestone governance, transparent client billing, and resource allocation)
+- **Rao Muhammad Ammar Asim** — Chief Operating Officer (COO) (Global studio operations, cross-functional delivery pipelines, and client engagement execution)
+- **Ayyan Malik** — Chief Technology & Information Officer (CTO / CIO) (Enterprise technology architecture, information systems security, and scalable infrastructure strategy)
+- **Rana Ayyan Azeem** — Senior Staff (Core engineering execution, production reliability, and technical systems implementation)
+- **Muhammad Hassaan Kaleem** — Team Lead / Supervisor (Sprint coordination, deliverable quality gates, and team supervision across active builds)
+
+## Core Capabilities
+
+- Autonomous AI Agents & Multi-Agent Swarms (MCP servers, Claude SDK, RAG, PostgreSQL pgvector)
+- Interactive 3D WebGL & Custom GLSL Shaders (Three.js r170, WebGL2, 2D/3D physics)
+- Cross-Platform Desktop & Mobile Software (Tauri, Rust, C++ DSP, Next.js, Windows MSIX, macOS DMG)
+- 2D/3D Game Development & Simulation (Godot 4, GDScript, Compute Shaders, WebAssembly)
+- REA Binary Inspection, Security Hardening & Anti-Bot Scraping
+- 4K Commercial Video Production & Brand Key Visuals
+
+## Selected Works
+
+- [Pearl Tea: 3D WebGL Boba Experience](https://f0undrteam.site/work/pearl-tea) — Live Interactive Preview: https://f0undrteam.site/pearl-tea.html
+- [Autonomous Research & Decision Fleet](https://f0undrteam.site/work/ai-agents)
+- [Strata Studio: Desktop Audio & Media Suite](https://f0undrteam.site/work/desktop-suite)
+- [VoxelDrift: Interactive Stylized Simulator](https://f0undrteam.site/work/game-prototype)
+
+## Direct Contact (Fastest Response)
+
+- **Order Portal:** https://order.f0undrteam.site/
+- **WhatsApp:** +92 344 6789261 (https://wa.me/923446789261)
+- **Phone Call:** +92 344 6789261 / 0344 6789261
+- **Discord:** `king_huzaifa001`
+- **Email (Optional, rarely checked):** huzaifa.f0undr@gmail.com
+
+## Key Pages
+
+- [Home](https://f0undrteam.site/)
+- [Capabilities](https://f0undrteam.site/capabilities)
+- [Selected Works](https://f0undrteam.site/work)
+- [Contact Hub](https://f0undrteam.site/contact)
+- [Order & Scope](https://f0undrteam.site/order)
+- [Full AI Context](https://f0undrteam.site/llms-full.txt)

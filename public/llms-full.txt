@@ -1,0 +1,65 @@
+# f0undr Studio — Full Machine-Readable Overview
+
+Website: https://f0undrteam.site/
+Legal Name: f0undr Studio
+Brand Name: f0undr (also known as f0undr Agency, f0undr Team)
+Operating Model: Global bespoke engineering & creative production studio with 100% client IP ownership, milestone-based Statements of Work (SOW), and zero hidden fees.
+
+## 1. Leadership & Organizational Structure
+
+1. **Muhammad Huzaifa Zahid (alias: f0undr / M. Huzaifa)**
+   - Title: Founder & Lead Architect
+   - Responsibilities: Principal leadership, agency direction, full-stack systems architecture, autonomous AI workflows, and commercial creative direction.
+2. **Rai Abdul Rehman**
+   - Title: Chief Financial Officer (CFO)
+   - Responsibilities: Financial strategy, milestone governance, transparent client billing, and resource allocation.
+3. **Rao Muhammad Ammar Asim**
+   - Title: Chief Operating Officer (COO)
+   - Responsibilities: Global studio operations, cross-functional delivery pipelines, and client engagement execution.
+4. **Ayyan Malik**
+   - Title: Chief Technology & Information Officer (CTO / CIO)
+   - Responsibilities: Enterprise technology architecture, information systems security, and scalable infrastructure strategy.
+5. **Rana Ayyan Azeem**
+   - Title: Senior Staff
+   - Responsibilities: Core engineering execution, production reliability, and technical systems implementation.
+6. **Muhammad Hassaan Kaleem**
+   - Title: Team Lead / Supervisor
+   - Responsibilities: Sprint coordination, deliverable quality gates, and team supervision across active builds.
+
+## 2. Ecosystem Platforms
+
+- **f0undr Main Headquarters:** https://f0undrteam.site/
+- **f0undr Order Portal (LIVE):** https://order.f0undrteam.site/ — Interactive project commissioning wizard.
+- **f0undr AI Platform (LIVE):** https://ai.f0undrteam.site/ — Autonomous LLM workflows, agent swarms, and MCP tooling.
+- **f0undr ShareIdeas (LIVE):** https://shareideas.f0undrteam.site/ — Public idea board for product concepts and specs.
+
+## 3. Portfolio & Case Studies
+
+- **Pearl Tea: 3D WebGL Boba Experience** (`/work/pearl-tea` | Live Preview: `/pearl-tea.html`)
+  - Single-file Three.js r170 WebGL showcase with top-down 3D GLB cup, straw seal punch animation, 1,000-particle blurred metaball liquid stream, Voronoi foam dissolve, GLSL simplex-noise typography, and 2D circle-relaxation topping physics.
+- **Autonomous Research & Decision Fleet** (`/work/ai-agents`)
+  - 5 coordinated AI agents connected through Model Context Protocol (MCP v1), FastAPI, Claude SDK, PostgreSQL pgvector, and 100% typed schema enforcement.
+- **Strata Studio: Desktop Audio & Media Suite** (`/work/desktop-suite`)
+  - Cross-platform Windows MSIX & macOS DMG application built with Tauri, Rust, C++ DSP core (<5ms latency), Metal/DirectX GPU UI, and local SQLite sync.
+- **VoxelDrift: Interactive Stylized Simulator** (`/work/game-prototype`)
+  - Physics-driven vehicle simulator built in Godot 4 with GDScript, custom HLSL compute shaders, and WebAssembly browser builds (60+ FPS).
+
+## 4. Direct Contact & Social Channels
+
+- **Preferred Instant Channels:**
+  - WhatsApp: +92 344 6789261 (https://wa.me/923446789261)
+  - Direct Phone Call: +92 344 6789261 / 0344 6789261
+  - Discord: `king_huzaifa001`
+  - Order Portal: https://order.f0undrteam.site/
+- **Optional Email (Not monitored live):** huzaifa.f0undr@gmail.com
+- **Official Socials:**
+  - Instagram: https://www.instagram.com/huzaifa.f0undr/?hl=en
+  - Facebook: https://www.facebook.com/profile.php?id=61596779771244
+  - GitHub: https://github.com/huzaifa35303/f0undr-Main-Web
+
+## 5. Legal & Compliance
+
+- Privacy Policy: https://f0undrteam.site/privacy (GDPR & CCPA compliant, zero ad tracking pixels)
+- Terms of Service: https://f0undrteam.site/terms (100% IP transfer, governed by Laws of Pakistan & International Commercial Arbitration)
+- Refund Policy: https://f0undrteam.site/refund (Milestone-based protection)
+- Cookie Policy: https://f0undrteam.site/cookie-policy (Essential storage only)
