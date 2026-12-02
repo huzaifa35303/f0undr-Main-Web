@@ -39,20 +39,20 @@ export const metadata: Metadata = {
       'Commission custom software, cross-platform apps, 2D/3D games, cinematic video ads, and autonomous AI systems. Directed by M. Huzaifa.',
     images: [
       {
-        url: '/og-image.svg',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'f0undr — Bespoke Software, Games & Creative Studio',
+        alt: 'f0undr — Bespoke Software, AI Agents, 3D WebGL & Games Studio',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'f0undr | Bespoke Software, Games & Creative Studio',
+    title: 'f0undr | Bespoke Software, AI Agents, 3D WebGL & Games Studio',
     description:
-      'Commission custom software, cross-platform apps, 2D/3D games, cinematic video ads, and autonomous AI systems.',
+      'Commission custom software, cross-platform apps, 3D WebGL, 2D/3D games, and autonomous AI systems.',
     creator: '@f0undr',
-    images: ['/og-image.svg'],
+    images: ['/og-image.png'],
   },
   robots: {
     index: true,
@@ -107,7 +107,7 @@ export default function RootLayout({
           width: 512,
           height: 512,
         },
-        image: 'https://f0undrteam.site/og-image.svg',
+        image: 'https://f0undrteam.site/og-image.png',
         email: 'huzaifa.f0undr@gmail.com',
         telephone: '+923446789261',
         founder: {
@@ -228,7 +228,7 @@ export default function RootLayout({
         '@id': 'https://f0undrteam.site/#service',
         name: 'f0undr Studio',
         url: 'https://f0undrteam.site',
-        image: 'https://f0undrteam.site/og-image.svg',
+        image: 'https://f0undrteam.site/og-image.png',
         telephone: '+923446789261',
         priceRange: '$$$$',
         address: {
