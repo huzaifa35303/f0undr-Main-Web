@@ -226,7 +226,7 @@ export default function ContactSection() {
                     huzaifa.f0undr@gmail.com
                   </p>
                   <span className="text-[11px] text-text-muted mt-2 block">
-                    Not recommended for inquiries — Gmail is rarely checked. Please use WhatsApp, Phone Call, or Discord.
+                    Not recommended for inquiries. Gmail is rarely checked; use WhatsApp, Phone Call, or Discord.
                   </span>
                 </div>
               </div>

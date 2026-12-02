@@ -147,7 +147,7 @@ export default function VideoShowcase() {
           {/* Bottom video details footer */}
           <div className="mt-4 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-text-secondary">
             <p className="max-w-xl">
-              Captured and directed by f0undr. We script, shoot, light, and edit high-velocity commercials and digital campaigns designed to maximize product sales.
+              Shot, lit, and edited in-house by f0undr for broadcast and social campaigns.
             </p>
             <div className="flex items-center gap-2 shrink-0 font-mono text-[11px] text-text-muted">
               <span>deliverables:</span>

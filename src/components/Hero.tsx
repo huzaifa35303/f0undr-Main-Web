@@ -22,14 +22,14 @@ export default function Hero() {
           </span>
         </div>
 
-        {/* Hero headline - under 80 words total for screen */}
+        {/* Hero headline */}
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-text-primary max-w-4xl leading-[1.08] mb-6">
-          We engineer software, build games, and forge AI agents. And we make the ads that sell them.
+          We build custom software, games, and AI agents. And we shoot the ads that sell them.
         </h1>
 
         {/* One concise sentence */}
         <p className="text-base sm:text-lg text-text-secondary max-w-2xl font-normal leading-relaxed mb-10">
-          f0undr unites deep technical systems with commercial media production to design, deploy, and scale modern products.
+          f0undr builds your product codebase and produces your commercial launch media in one studio.
         </p>
 
         {/* Hero actions */}

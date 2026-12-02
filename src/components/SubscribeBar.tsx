@@ -57,7 +57,7 @@ export default function SubscribeBar({
     <div className="mt-5 max-w-sm">
       <div className="mb-1 text-xs font-medium text-text-primary">Subscribe us</div>
       <p className="mb-2 text-[11px] text-text-muted">
-        Gentle updates on new releases — no spam.
+        Updates on new releases. No spam.
       </p>
       <form onSubmit={handleSubscribe} className="flex items-center gap-2">
         <input

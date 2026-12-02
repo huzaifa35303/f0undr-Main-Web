@@ -18,7 +18,7 @@ export const PROJECTS: CaseStudy[] = [
     tag: 'interactive webgl // made by f0undr',
     title: 'Pearl Tea: 3D WebGL Boba Experience',
     summary:
-      'Engineered by f0undr — a single-file Three.js r170 WebGL showcase featuring a top-down 3D boba cup, interactive straw seal punch, metaball liquid pour, custom GLSL typography, and physics-driven toppings.',
+      'Built by f0undr: a single-file Three.js r170 WebGL showcase with a top-down 3D boba cup, interactive straw seal punch, metaball liquid pour, custom GLSL typography, and physics-driven toppings.',
     challenge:
       'Render a tactile, three-section interactive brand experience inside a single fixed WebGL canvas with linear half-float lighting, Voronoi foam dissolve, wavy scroll wipes, and responsive desktop/portrait choreography.',
     solution:
@@ -47,12 +47,12 @@ export const PROJECTS: CaseStudy[] = [
     challenge:
       'Manual regulatory compliance verification across multi-source documents caused multi-day bottlenecks and inconsistent audit trails.',
     solution:
-      'Architected a deterministic 5-agent swarm orchestrated over FastAPI and MCP servers with pgvector retrieval, strict schema validation, and a live trace visualizer.',
+      'Built a 5-agent swarm orchestrated over FastAPI and MCP servers with pgvector retrieval, strict schema validation, and a live trace visualizer.',
     image: '/images/work/ai-agents.jpg',
     deliverables: [
       'Multi-Agent Dispatcher',
       'Custom MCP Connectors',
-      'Deterministic Guardrails',
+      'Typed Output Guardrails',
       'Trace Visualizer',
     ],
     stack: ['Python', 'FastAPI', 'Claude SDK', 'PostgreSQL pgvector'],

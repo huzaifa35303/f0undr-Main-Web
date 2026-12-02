@@ -31,7 +31,7 @@ const AGENTS_DATA: AgentItem[] = [
     name: 'OmniArchitect',
     division: 'engineering',
     role: 'Autonomous Full-Stack Engineer',
-    description: 'Generates end-to-end architectures, writes production Next.js/TypeScript code, resolves dependencies, and applies lint guardrails.',
+    description: 'Writes Next.js and TypeScript code, resolves dependencies, and enforces lint rules.',
     tools: ['Next.js 15', 'TypeScript', 'Tailwind', 'PostgreSQL'],
     mode: 'autonomous',
   },
@@ -110,7 +110,7 @@ export default function AgentRoster() {
             </h2>
           </div>
           <p className="text-text-secondary text-sm max-w-md mt-4 md:mt-0">
-            Powered by agency-agents architectures. Each agent comes pre-loaded with domain heuristics, MCP tool access, and deterministic guardrails.
+            Each agent runs with MCP tool access, strict output schemas, and scoped permissions.
           </p>
         </div>
 

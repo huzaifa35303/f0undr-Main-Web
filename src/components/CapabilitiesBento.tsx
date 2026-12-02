@@ -20,10 +20,10 @@ export default function CapabilitiesBento() {
         <div className="mb-14">
           <span className="text-xs font-mono text-accent lowercase">capabilities matrix</span>
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-text-primary mt-2">
-            Engineered software and high-impact media under one roof.
+            Software and commercial media from one studio.
           </h2>
           <p className="text-text-secondary mt-3 max-w-2xl text-base">
-            Most agencies only write code or only make ads. f0undr builds the entire product ecosystem from architecture to campaign.
+            We handle both the codebase and the launch campaign, so product and marketing ship together.
           </p>
         </div>
 
@@ -64,7 +64,7 @@ export default function CapabilitiesBento() {
                 Ads, posters & commercial video
               </h3>
               <p className="text-text-secondary text-sm leading-relaxed mb-4">
-                Cinema-grade product launch trailers, dynamic motion graphics, viral social ads, and key visual posters crafted to drive conversions.
+                Product launch trailers, motion graphics, social ads, and key visual posters.
               </p>
               
               {/* Video mini preview */}

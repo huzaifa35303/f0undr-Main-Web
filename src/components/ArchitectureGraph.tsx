@@ -72,7 +72,7 @@ export default function ArchitectureGraph() {
         <div className="mb-14">
           <span className="text-xs font-mono text-accent lowercase">graphify & memory architecture</span>
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-text-primary mt-2">
-            Deterministic execution from concept to deployed systems.
+            From brief to production deployment.
           </h2>
           <p className="text-text-secondary mt-3 max-w-2xl text-base">
             How f0undr orchestrates media, code, agents, and verification into a single unified knowledge graph.
