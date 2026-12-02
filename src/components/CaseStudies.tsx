@@ -19,6 +19,19 @@ export default function CaseStudies() {
           </p>
         </div>
 
+        {PROJECTS.length === 0 ? (
+          <div className="glass-panel rounded-2xl p-10 text-center border-border-subtle">
+            <span className="text-xs font-mono text-accent lowercase block mb-2">
+              portfolio refresh in progress
+            </span>
+            <h3 className="text-xl font-semibold text-text-primary mb-2">
+              New project showcases are being added soon.
+            </h3>
+            <p className="text-sm text-text-secondary max-w-lg mx-auto">
+              Need a private walkthrough or live demo? Reach us directly on Order Portal, WhatsApp (+92 344 6789261), or Discord (king_huzaifa001).
+            </p>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {PROJECTS.map((project) => (
             <Link
@@ -98,6 +111,7 @@ export default function CaseStudies() {
             </Link>
           ))}
         </div>
+        )}
       </div>
     </section>
   );

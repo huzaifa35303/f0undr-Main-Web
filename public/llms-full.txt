@@ -35,14 +35,7 @@ Operating Model: Global bespoke engineering & creative production studio with 10
 
 ## 3. Portfolio & Case Studies
 
-- **Pearl Tea: 3D WebGL Boba Experience** (`/work/pearl-tea` | Live Preview: `/pearl-tea.html`)
-  - Single-file Three.js r170 WebGL showcase with top-down 3D GLB cup, straw seal punch animation, 1,000-particle blurred metaball liquid stream, Voronoi foam dissolve, GLSL simplex-noise typography, and 2D circle-relaxation topping physics.
-- **Autonomous Research & Decision Fleet** (`/work/ai-agents`)
-  - 5 coordinated AI agents connected through Model Context Protocol (MCP v1), FastAPI, Claude SDK, PostgreSQL pgvector, and 100% typed schema enforcement.
-- **Strata Studio: Desktop Audio & Media Suite** (`/work/desktop-suite`)
-  - Cross-platform Windows MSIX & macOS DMG application built with Tauri, Rust, C++ DSP core (<5ms latency), Metal/DirectX GPU UI, and local SQLite sync.
-- **VoxelDrift: Interactive Stylized Simulator** (`/work/game-prototype`)
-  - Physics-driven vehicle simulator built in Godot 4 with GDScript, custom HLSL compute shaders, and WebAssembly browser builds (60+ FPS).
+- **Selected Commercial Works** (`/work`) — New client builds and interactive project showcases are currently being added. Private live demos are available upon request via Order Portal, WhatsApp, or Discord.
 
 ## 4. Direct Contact & Social Channels
 

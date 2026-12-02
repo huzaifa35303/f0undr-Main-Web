@@ -27,10 +27,7 @@
 
 ## Selected Works
 
-- [Pearl Tea: 3D WebGL Boba Experience](https://f0undrteam.site/work/pearl-tea) — Live Interactive Preview: https://f0undrteam.site/pearl-tea.html
-- [Autonomous Research & Decision Fleet](https://f0undrteam.site/work/ai-agents)
-- [Strata Studio: Desktop Audio & Media Suite](https://f0undrteam.site/work/desktop-suite)
-- [VoxelDrift: Interactive Stylized Simulator](https://f0undrteam.site/work/game-prototype)
+- [Selected Commercial Works](https://f0undrteam.site/work) — Portfolio currently being updated with new project showcases (private demos available via Order Portal, WhatsApp, or Discord).
 
 ## Direct Contact (Fastest Response)
 
