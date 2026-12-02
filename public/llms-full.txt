@@ -35,7 +35,12 @@ Operating Model: Global bespoke engineering & creative production studio with 10
 
 ## 3. Portfolio & Case Studies
 
-- **Selected Commercial Works** (`/work`) — New client builds and interactive project showcases are currently being added. Private live demos are available upon request via Order Portal, WhatsApp, or Discord.
+- **Record Wall: Interactive Living-Room Vinyl Shelf** (`/work/record-wall` | Live Preview: `/record-wall.html`)
+  - Single-file plain CSS and vanilla JS living-room scene with 44 pull-out vinyl spines, 12 illustrated covers, 32 canvas-drawn sleeves, animated sleeve unfold, and Web Audio API vinyl synthesis.
+- **Woofle: Travelling 3D Dog Treats Experience** (`/work/woofle` | Live Preview: `/woofle.html`)
+  - Four-section Three.js 0.160.0 landing page with puffed 3D doypack geometry, procedural nutrition back textures, hero arc carousel, pinned 180-degree flipping showcase, ingredient storm, and 3-pack builder.
+- **ai.apk — Custom Android AI Application** (`/work/client-ai-apk`)
+  - Client Name: Private Client. Custom Android AI assistant build delivered as `ai.apk` ($200 project fee).
 
 ## 4. Direct Contact & Social Channels
 

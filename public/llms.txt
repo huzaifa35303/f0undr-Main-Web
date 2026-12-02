@@ -27,7 +27,9 @@
 
 ## Selected Works
 
-- [Selected Commercial Works](https://f0undrteam.site/work) — Portfolio currently being updated with new project showcases (private demos available via Order Portal, WhatsApp, or Discord).
+- [Record Wall: Interactive Living-Room Vinyl Shelf](https://f0undrteam.site/work/record-wall) — Live Preview: https://f0undrteam.site/record-wall.html
+- [Woofle: Travelling 3D Dog Treats Experience](https://f0undrteam.site/work/woofle) — Live Preview: https://f0undrteam.site/woofle.html
+- [ai.apk — Custom Android AI Application](https://f0undrteam.site/work/client-ai-apk) — Private Client deliverable (`ai.apk`, $200 commission)
 
 ## Direct Contact (Fastest Response)
 
