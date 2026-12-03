@@ -5,20 +5,20 @@ import { SEO_KEYWORDS } from '@/data/seoKeywords';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://f0undrteam.site'),
+  metadataBase: new URL('https://www.f0undrteam.site'),
   title: {
     default: 'f0undr | Bespoke Software, AI Agents, 3D WebGL & Games Studio',
     template: '%s | f0undr',
   },
   description:
-    'Custom Software · Cross-Platform Apps · Three.js 3D WebGL · 2D/3D Games · Autonomous AI Agents & MCP · REA Security. Directed by Founder Muhammad Huzaifa Zahid (f0undr).',
+    'Custom Software, Autonomous AI Agents, Next.js Web Platforms, Desktop & Mobile Apps, 2D/3D Games, and Commercial Creative Media by f0undr Agency. Directed by Muhammad Huzaifa Zahid.',
   keywords: SEO_KEYWORDS,
-  authors: [{ name: 'Muhammad Huzaifa Zahid (f0undr)', url: 'https://f0undrteam.site' }],
+  authors: [{ name: 'Muhammad Huzaifa Zahid (f0undr)', url: 'https://www.f0undrteam.site' }],
   creator: 'f0undr',
-  publisher: 'f0undr Global',
+  publisher: 'f0undr Agency',
   applicationName: 'f0undr',
   alternates: {
-    canonical: 'https://f0undrteam.site',
+    canonical: '/',
   },
   icons: {
     icon: [
@@ -32,11 +32,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://f0undrteam.site',
+    url: 'https://www.f0undrteam.site',
     siteName: 'f0undr',
-    title: 'f0undr | Bespoke Software, Games & Creative Studio',
+    title: 'f0undr | Bespoke Software, AI Agents, 3D WebGL & Games Studio',
     description:
-      'Commission custom software, cross-platform apps, 2D/3D games, cinematic video ads, and autonomous AI systems. Directed by M. Huzaifa.',
+      'Commission custom software, cross-platform apps, 3D WebGL, 2D/3D games, commercial creative media, and autonomous AI systems. Directed by Muhammad Huzaifa Zahid.',
     images: [
       {
         url: '/og-image.png',
@@ -78,8 +78,8 @@ export default function RootLayout({
       // 1. Google Search Site Name & Identity
       {
         '@type': 'WebSite',
-        '@id': 'https://f0undrteam.site/#website',
-        url: 'https://f0undrteam.site',
+        '@id': 'https://www.f0undrteam.site/#website',
+        url: 'https://www.f0undrteam.site',
         name: 'f0undr',
         alternateName: [
           'f0undr Studio',
@@ -88,26 +88,26 @@ export default function RootLayout({
           'f0undrteam',
         ],
         description:
-          'Bespoke software engineering, cross-platform applications, 2D/3D game development, and cinematic commercial advertising.',
+          'Bespoke software engineering, cross-platform applications, 2D/3D game development, autonomous AI systems, and commercial creative media.',
         publisher: {
-          '@id': 'https://f0undrteam.site/#organization',
+          '@id': 'https://www.f0undrteam.site/#organization',
         },
       },
 
       // 2. Organization Schema for Favicon & Knowledge Graph
       {
         '@type': 'Organization',
-        '@id': 'https://f0undrteam.site/#organization',
+        '@id': 'https://www.f0undrteam.site/#organization',
         name: 'f0undr',
-        legalName: 'f0undr Studio',
-        url: 'https://f0undrteam.site',
+        legalName: 'f0undr Agency',
+        url: 'https://www.f0undrteam.site',
         logo: {
           '@type': 'ImageObject',
-          url: 'https://f0undrteam.site/icon.png',
+          url: 'https://www.f0undrteam.site/icon.png',
           width: 512,
           height: 512,
         },
-        image: 'https://f0undrteam.site/og-image.png',
+        image: 'https://www.f0undrteam.site/og-image.png',
         email: 'huzaifa.f0undr@gmail.com',
         telephone: '+923446789261',
         founder: {
@@ -163,14 +163,15 @@ export default function RootLayout({
           telephone: '+923446789261',
           contactType: 'customer service',
           availableLanguage: ['English', 'Urdu'],
-          url: 'https://f0undrteam.site/contact',
+          url: 'https://www.f0undrteam.site/contact',
         },
         sameAs: [
-          'https://order.f0undrteam.site/',
-          'https://ai.f0undrteam.site/',
-          'https://shareideas.f0undrteam.site/',
+          'https://order.f0undrteam.site',
+          'https://ai.f0undrteam.site',
+          'https://shareideas.f0undrteam.site',
           'https://www.instagram.com/huzaifa.f0undr/?hl=en',
           'https://www.facebook.com/profile.php?id=61596779771244',
+          'https://github.com/huzaifa35303',
           'https://github.com/huzaifa35303/f0undr-Main-Web',
         ],
       },
@@ -193,7 +194,7 @@ export default function RootLayout({
             name: 'Capabilities & Services',
             description:
               'Custom software, cross-platform mobile/desktop apps, 2D/3D game engines, and commercial advertising.',
-            url: 'https://f0undrteam.site/capabilities',
+            url: 'https://www.f0undrteam.site/capabilities',
           },
           {
             '@type': 'SiteNavigationElement',
@@ -201,7 +202,7 @@ export default function RootLayout({
             name: 'Selected Works & Case Studies',
             description:
               'Commercial video advertisements, FMCG product packaging campaigns, and deep-tech security architectures.',
-            url: 'https://f0undrteam.site/work',
+            url: 'https://www.f0undrteam.site/work',
           },
           {
             '@type': 'SiteNavigationElement',
@@ -209,7 +210,7 @@ export default function RootLayout({
             name: 'Direct Contact Hub',
             description:
               'Direct project dispatch via WhatsApp (+92 344 6789261), Discord (king_huzaifa001), and phone call.',
-            url: 'https://f0undrteam.site/contact',
+            url: 'https://www.f0undrteam.site/contact',
           },
           {
             '@type': 'SiteNavigationElement',
@@ -225,10 +226,10 @@ export default function RootLayout({
       // 4. ProfessionalService Schema
       {
         '@type': 'ProfessionalService',
-        '@id': 'https://f0undrteam.site/#service',
-        name: 'f0undr Studio',
-        url: 'https://f0undrteam.site',
-        image: 'https://f0undrteam.site/og-image.png',
+        '@id': 'https://www.f0undrteam.site/#service',
+        name: 'f0undr Agency',
+        url: 'https://www.f0undrteam.site',
+        image: 'https://www.f0undrteam.site/og-image.png',
         telephone: '+923446789261',
         priceRange: '$$$$',
         address: {

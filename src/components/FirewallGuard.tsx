@@ -13,9 +13,6 @@ interface BlockRule {
 
 function getAdminApiBase() {
   if (process.env.NEXT_PUBLIC_ADMIN_API_URL) return process.env.NEXT_PUBLIC_ADMIN_API_URL;
-  if (typeof window !== 'undefined' && window.location.hostname === 'localhost') {
-    return 'http://localhost:5175';
-  }
   return '';
 }
 

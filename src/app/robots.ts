@@ -21,6 +21,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/'],
     })),
-    sitemap: 'https://f0undrteam.site/sitemap.xml',
+    sitemap: 'https://www.f0undrteam.site/sitemap.xml',
   };
 }

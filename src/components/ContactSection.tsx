@@ -206,27 +206,27 @@ export default function ContactSection() {
               </span>
             </div>
 
-            {/* Email Card (Optional / Not Recommended) */}
+            {/* Email Card */}
             <a
               href="mailto:huzaifa.f0undr@gmail.com"
-              className="glass-panel p-6 rounded-2xl border-border-subtle hover:border-border-strong transition-all duration-300 group flex items-start justify-between opacity-85"
+              className="glass-panel p-6 rounded-2xl border-border-subtle hover:border-accent/40 hover:bg-accent/5 transition-all duration-300 group flex items-start justify-between"
             >
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-bg-subtle border border-border-subtle flex items-center justify-center text-text-muted shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-bg-subtle border border-border-subtle flex items-center justify-center text-accent shrink-0">
                   <Mail className="w-6 h-6" />
                 </div>
                 <div>
                   <span className="text-[11px] font-mono text-text-muted uppercase tracking-wider block">
-                    optional // not checked regularly
+                    direct email
                   </span>
                   <h4 className="text-lg font-bold text-text-primary group-hover:text-accent transition-standard">
-                    Email (Optional)
+                    Email Dispatch
                   </h4>
                   <p className="text-xs text-text-secondary mt-1 font-mono">
                     huzaifa.f0undr@gmail.com
                   </p>
                   <span className="text-[11px] text-text-muted mt-2 block">
-                    Not recommended for inquiries. Gmail is rarely checked; use WhatsApp, Phone Call, or Discord.
+                    Send formal project briefs or documentation. For fastest live response, reach us on WhatsApp, Phone Call, or Discord.
                   </span>
                 </div>
               </div>
