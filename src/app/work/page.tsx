@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description:
     'Commercial video ads, FMCG key visual poster campaigns, 4K motion cuts, and deep-tech production portfolio by f0undr.',
   alternates: {
-    canonical: 'https://f0undrteam.site/work',
+    canonical: 'https://www.f0undrteam.site/work',
   },
 };
 

@@ -5,7 +5,24 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy & Data Protection',
-  description: 'f0undr Agency Privacy Policy, GDPR & CCPA compliance, cookie usage, data minimization, and deletion rights.',
+  description:
+    'f0undr Agency Privacy Policy covering GDPR and CCPA compliance, strict data minimization, zero ad tracking pixels, and immediate data deletion rights.',
+  alternates: {
+    canonical: 'https://www.f0undrteam.site/privacy',
+  },
+  openGraph: {
+    title: 'Privacy Policy & Data Protection | f0undr',
+    description: 'f0undr Agency Privacy Policy, GDPR & CCPA compliance, data minimization, and deletion rights.',
+    url: 'https://www.f0undrteam.site/privacy',
+    type: 'website',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'f0undr Privacy Policy' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Privacy Policy & Data Protection | f0undr',
+    description: 'f0undr Agency Privacy Policy, GDPR & CCPA compliance, and deletion rights.',
+    images: ['/og-image.png'],
+  },
 };
 
 export default function PrivacyPage() {

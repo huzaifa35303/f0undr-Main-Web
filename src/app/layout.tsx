@@ -168,6 +168,7 @@ export default function RootLayout({
         sameAs: [
           'https://order.f0undrteam.site',
           'https://ai.f0undrteam.site',
+          'https://store.f0undrteam.site',
           'https://shareideas.f0undrteam.site',
           'https://www.instagram.com/huzaifa.f0undr/?hl=en',
           'https://www.facebook.com/profile.php?id=61596779771244',
@@ -220,6 +221,30 @@ export default function RootLayout({
               'Direct access to our live autonomous intelligence workflows and agent orchestration platform.',
             url: 'https://ai.f0undrteam.site/',
           },
+          {
+            '@type': 'SiteNavigationElement',
+            position: 6,
+            name: 'f0undr Store',
+            description:
+              'Digital products, developer kits, and studio releases from f0undr.',
+            url: 'https://store.f0undrteam.site/',
+          },
+          {
+            '@type': 'SiteNavigationElement',
+            position: 7,
+            name: 'Architecture & Open Ecosystems',
+            description:
+              'The nine open-source repositories and engineering systems powering f0undr.',
+            url: 'https://www.f0undrteam.site/architecture',
+          },
+          {
+            '@type': 'SiteNavigationElement',
+            position: 8,
+            name: 'Leadership & Core Team',
+            description:
+              'Meet Founder Muhammad Huzaifa Zahid and the f0undr executive and engineering team.',
+            url: 'https://www.f0undrteam.site/team',
+          },
         ],
       },
 
@@ -252,6 +277,7 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
         <link rel="alternate" type="text/plain" title="LLMs.txt AI Manifest" href="/llms.txt" />
         <script
           type="application/ld+json"

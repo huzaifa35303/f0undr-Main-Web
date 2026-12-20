@@ -1,0 +1,27 @@
+{
+  "name": "f0undr — Bespoke Software, AI Agents, 3D WebGL & Games",
+  "short_name": "f0undr",
+  "description": "Custom software engineering, autonomous AI agents, 3D WebGL experiences, desktop/mobile apps, and commercial media by f0undr.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05070a",
+  "theme_color": "#00f0ff",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -26,7 +26,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
     title: `${project.title} — Case Study`,
     description: project.summary,
     alternates: {
-      canonical: `https://f0undrteam.site/work/${project.id}`,
+      canonical: `https://www.f0undrteam.site/work/${project.id}`,
     },
   };
 }
