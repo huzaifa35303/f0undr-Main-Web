@@ -78,7 +78,7 @@ export default function CaseStudies() {
 
                 <div className="mb-6">
                   <span className="text-xs font-mono text-text-muted block mb-2 lowercase">
-                    tangible deliverables:
+                    deliverables:
                   </span>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-text-primary">
                     {project.deliverables.map((item) => (

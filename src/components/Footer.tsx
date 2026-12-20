@@ -107,7 +107,7 @@ export default function Footer() {
           {/* Architecture Col */}
           <div>
             <span className="text-xs font-mono text-text-primary block mb-3 lowercase">
-              open ecosystems
+              explore
             </span>
             <ul className="space-y-2 text-xs text-text-secondary">
               <li>

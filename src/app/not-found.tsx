@@ -33,7 +33,7 @@ export default function NotFound() {
           className="px-5 py-2.5 rounded-full text-xs font-mono bg-text-primary text-bg hover:bg-accent hover:text-bg transition-standard inline-flex items-center gap-2"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>return to headquarters</span>
+          <span>back to home</span>
         </Link>
       </div>
     </div>

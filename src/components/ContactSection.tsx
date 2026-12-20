@@ -18,12 +18,12 @@ export default function ContactSection() {
         
         {/* Section Header */}
         <div className="max-w-2xl mb-16">
-          <span className="text-xs font-mono text-accent lowercase">direct dispatch &amp; commissions</span>
+          <span className="text-xs font-mono text-accent lowercase">direct contact</span>
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-text-primary mt-2">
-            Initiate your project or reach us directly.
+            Start a project or reach our team directly.
           </h2>
           <p className="text-text-secondary mt-4 text-base leading-relaxed">
-            All project commissions, bespoke engineering, and creative orders are processed through our dedicated Order Portal. For the fastest direct response, reach us via Phone Call, WhatsApp, or Discord (email is checked infrequently).
+            Submit project specs through the Order Portal. For direct discussions, reach us via WhatsApp, Phone Call, Discord, or Email.
           </p>
           <div className="flex flex-wrap items-center gap-3 mt-5">
             <a
@@ -54,9 +54,9 @@ export default function ContactSection() {
             <div className="absolute top-0 right-0 w-80 h-80 bg-accent/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
             
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-subtle text-accent text-xs font-mono mb-6 border border-accent/30">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-subtle text-accent text-xs font-mono mb-6 border border-accent/25">
                 <Zap className="w-3.5 h-3.5" />
-                <span>official commission studio // active</span>
+                <span>order portal</span>
               </div>
 
               <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-text-primary leading-tight">
