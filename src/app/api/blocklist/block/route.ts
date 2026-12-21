@@ -6,6 +6,14 @@ export async function OPTIONS() {
 }
 
 export async function POST(req: NextRequest) {
+  const key = process.env.ADMIN_SITE_TOKEN
+  if (!key || req.headers.get('authorization') !== 'Bearer ' + key) {
+    return NextResponse.json(
+      { ok: false, error: 'Access denied' },
+      { status: 403 }
+    )
+  }
+
   try {
     const payload = await req.json();
     const value = String(payload?.value || '').trim();
@@ -17,7 +25,7 @@ export async function POST(req: NextRequest) {
     }
 
     const type = detectRuleType(value, payload?.type);
-    const normalizedValue = type === 'phone' ? normalizePhone(value) : value;
+    const normalizedValue = type === 'email' ? value.toLowerCase() : type === 'phone' ? normalizePhone(value) : value;
     const sites: string[] =
       Array.isArray(payload?.sites) && payload.sites.length > 0
         ? payload.sites

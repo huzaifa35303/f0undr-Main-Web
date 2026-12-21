@@ -6,6 +6,14 @@ export async function OPTIONS() {
 }
 
 export async function POST(req: NextRequest) {
+  const key = process.env.ADMIN_SITE_TOKEN
+  if (!key || req.headers.get('authorization') !== 'Bearer ' + key) {
+    return NextResponse.json(
+      { ok: false, error: 'Access denied' },
+      { status: 403 }
+    )
+  }
+
   try {
     const payload = await req.json();
     const id = payload?.id;

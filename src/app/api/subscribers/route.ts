@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic'
 import { NextRequest, NextResponse } from 'next/server';
 import { CORS_HEADERS, readBlocklist } from '@/lib/blocklistStore';
 import { addSubscriber, readSubscribers } from '@/lib/subscriberStore';
@@ -6,7 +7,15 @@ export async function OPTIONS() {
   return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
 }
 
-export async function GET() {
+export async function GET(req: Request) {
+  const key = process.env.ADMIN_SITE_TOKEN
+  if (!key || req.headers.get('authorization') !== 'Bearer ' + key) {
+    return NextResponse.json(
+      { ok: false, error: 'Access denied' },
+      { status: 403 }
+    )
+  }
+
   const items = await readSubscribers();
   return NextResponse.json({ ok: true, items }, { headers: CORS_HEADERS });
 }
@@ -16,7 +25,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const email = String(body?.email || '').trim().toLowerCase();
     const sourceSite = String(body?.sourceSite || 'f0undrteam.site').trim();
-    const siteId = String(body?.siteId || 'founderteam-main').trim();
+    const siteId = 'founderteam-main'.trim();
 
     if (!email || !email.includes('@')) {
       return NextResponse.json(
@@ -28,7 +37,7 @@ export async function POST(req: NextRequest) {
     const rawIp =
       req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
       req.headers.get('x-real-ip') ||
-      String(body?.clientIp || '127.0.0.1');
+      '127.0.0.1';
     const ip = rawIp.replace(/^::ffff:/, '') === '::1' ? '127.0.0.1' : rawIp.replace(/^::ffff:/, '');
 
     const city = req.headers.get('x-vercel-ip-city') ? decodeURIComponent(req.headers.get('x-vercel-ip-city')!) : '';
@@ -39,7 +48,6 @@ export async function POST(req: NextRequest) {
 
     const userAgent = req.headers.get('user-agent') || 'Unknown browser';
 
-    // Check if email or IP is already blocked
     const rules = await readBlocklist();
     const blockedRule = rules.find((rule) => {
       const siteMatch = rule.sites.includes('all') || rule.sites.includes(siteId);
@@ -51,7 +59,7 @@ export async function POST(req: NextRequest) {
 
     if (blockedRule) {
       return NextResponse.json(
-        { ok: false, blocked: true, ip, email, rule: blockedRule },
+        { ok: false, blocked: true, rule: { reason: "Access denied" } },
         { status: 403, headers: CORS_HEADERS }
       );
     }
@@ -66,8 +74,8 @@ export async function POST(req: NextRequest) {
       createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
     };
 
-    const items = await addSubscriber(record);
-    return NextResponse.json({ ok: true, subscriber: record, items }, { headers: CORS_HEADERS });
+    await addSubscriber(record);
+    return NextResponse.json({ ok: true }, { headers: CORS_HEADERS });
   } catch {
     return NextResponse.json(
       { ok: false, error: 'Invalid subscription request.' },

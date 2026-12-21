@@ -28,7 +28,7 @@ export async function GET(req: NextRequest) {
   });
 
   return NextResponse.json(
-    { blocked: Boolean(match), ip, rule: match || null },
+    { blocked: Boolean(match), ip, rule: match ? { reason: 'Access denied', type: match.type } : null },
     { headers: CORS_HEADERS }
   );
 }
