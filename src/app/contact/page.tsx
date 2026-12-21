@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description:
     'Direct contact channels for f0undr Studio: WhatsApp (+92 344 6789261), Discord (king_huzaifa001), direct phone call, and official Order Portal.',
   alternates: {
-    canonical: 'https://f0undrteam.site/contact',
+    canonical: 'https://www.f0undrteam.site/contact',
   },
 };
 

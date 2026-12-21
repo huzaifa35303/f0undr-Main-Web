@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description:
     'Full-spectrum custom software development: cross-platform mobile apps, 2D/3D game development, autonomous AI agent swarms, and reverse engineering.',
   alternates: {
-    canonical: 'https://f0undrteam.site/capabilities',
+    canonical: 'https://www.f0undrteam.site/capabilities',
   },
 };
 

@@ -56,6 +56,17 @@ export default function Footer() {
               </li>
               <li>
                 <a 
+                  href="https://store.f0undrteam.site/" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="text-accent hover:underline inline-flex items-center gap-1 font-mono"
+                >
+                  <span>f0undr store (live)</span>
+                  <span>↗</span>
+                </a>
+              </li>
+              <li>
+                <a 
                   href="https://shareideas.f0undrteam.site/" 
                   target="_blank" 
                   rel="noopener noreferrer" 
@@ -96,7 +107,7 @@ export default function Footer() {
           {/* Architecture Col */}
           <div>
             <span className="text-xs font-mono text-text-primary block mb-3 lowercase">
-              open ecosystems
+              explore
             </span>
             <ul className="space-y-2 text-xs text-text-secondary">
               <li>
@@ -115,9 +126,19 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#architecture" className="hover:text-accent transition-standard">
-                  open-seo infrastructure
-                </a>
+                <Link href="/architecture" className="hover:text-accent transition-standard">
+                  architecture &amp; open ecosystems
+                </Link>
+              </li>
+              <li>
+                <Link href="/team" className="hover:text-accent transition-standard">
+                  leadership &amp; core team
+                </Link>
+              </li>
+              <li>
+                <Link href="/work" className="hover:text-accent transition-standard">
+                  selected works
+                </Link>
               </li>
             </ul>
           </div>
@@ -208,6 +229,9 @@ export default function Footer() {
             </Link>
             <Link href="/cookie-policy" className="hover:text-accent transition-standard">
               cookie policy
+            </Link>
+            <Link href="/sitemap" className="hover:text-accent transition-standard">
+              html sitemap
             </Link>
             <a href="mailto:huzaifa.f0undr@gmail.com?subject=Data%20Deletion%20Request" className="hover:text-accent transition-standard">
               request data deletion

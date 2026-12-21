@@ -5,7 +5,24 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Refund Policy & Milestone Terms',
-  description: 'f0undr Agency milestone-based refund policy, cancellation procedures, and project guarantees.',
+  description:
+    'f0undr Agency milestone-based refund policy, cancellation procedures, unspent deposit protection, and verifiable deliverable sign-off guarantees.',
+  alternates: {
+    canonical: 'https://www.f0undrteam.site/refund',
+  },
+  openGraph: {
+    title: 'Refund Policy & Milestone Terms | f0undr',
+    description: 'f0undr Agency milestone-based refund policy, cancellation procedures, and project guarantees.',
+    url: 'https://www.f0undrteam.site/refund',
+    type: 'website',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'f0undr Refund Policy' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Refund Policy & Milestone Terms | f0undr',
+    description: 'f0undr Agency milestone-based refund policy and project guarantees.',
+    images: ['/og-image.png'],
+  },
 };
 
 export default function RefundPage() {

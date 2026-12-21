@@ -106,7 +106,7 @@ export default function AgentRoster() {
           <div>
             <span className="text-xs font-mono text-accent lowercase">agent workforce</span>
             <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-text-primary mt-2">
-              Autonomous AI agents customized for your exact mission.
+              AI agents built for specific engineering tasks.
             </h2>
           </div>
           <p className="text-text-secondary text-sm max-w-md mt-4 md:mt-0">

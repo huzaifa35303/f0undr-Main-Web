@@ -5,7 +5,24 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Terms of Service & Engagement Standards',
-  description: 'f0undr Agency Terms of Service, client intellectual property transfer, transparent scope, and warranty standards.',
+  description:
+    'f0undr Agency Terms of Service: 100% client intellectual property transfer, documented Statements of Work, transparent pricing, and zero hidden fees.',
+  alternates: {
+    canonical: 'https://www.f0undrteam.site/terms',
+  },
+  openGraph: {
+    title: 'Terms of Service & Engagement Standards | f0undr',
+    description: 'f0undr Agency Terms of Service, client IP transfer, transparent scope, and warranty standards.',
+    url: 'https://www.f0undrteam.site/terms',
+    type: 'website',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'f0undr Terms of Service' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Terms of Service & Engagement Standards | f0undr',
+    description: 'f0undr Agency Terms of Service, client IP transfer, and transparent scope.',
+    images: ['/og-image.png'],
+  },
 };
 
 export default function TermsPage() {

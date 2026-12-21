@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     'Commission custom websites, mobile apps, 2D/3D games, cinematic video ads, scrapers, and autonomous AI systems through the official f0undr Order Portal.',
   alternates: {
-    canonical: 'https://f0undrteam.site/order',
+    canonical: 'https://www.f0undrteam.site/order',
   },
 };
 

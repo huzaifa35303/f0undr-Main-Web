@@ -20,7 +20,7 @@ export const PROJECTS: CaseStudy[] = [
     summary:
       'Built by f0undr: a single-file interactive living-room wall with a 44-spine pull-out vinyl shelf, 12 illustrated album covers, procedural plain sleeves, and Web Audio API vinyl synthesis.',
     challenge:
-      'Lock a smart-home projection UI and 44 interactive record spines onto a 1600x893 living-room photograph so every sleeve unfolds seamlessly from its spine with synthesized audio.',
+      'Lock a smart-home projection UI and 44 interactive record spines onto a 1600x893 living-room photograph so every sleeve unfolds directly from its spine with synthesized audio.',
     solution:
       'Engineered a responsive cover-scaled canvas with plain CSS and vanilla JavaScript, canvas-generated sleeve motifs, rotating tonearm and vinyl disc, and Web Audio API crackle, triangle pad, and arpeggio playback.',
     previewUrl: '/record-wall.html',
@@ -64,7 +64,7 @@ export const PROJECTS: CaseStudy[] = [
   {
     id: 'client-ai-apk',
     tag: 'android ai // $200 commission',
-    title: 'ai.apk — Custom Android AI Application',
+    title: 'ai.apk: Custom Android AI Application',
     summary:
       'Client Name: Private Client. Delivered a custom-built Android AI assistant package (ai.apk) tailored to client specifications for a $200 project commission.',
     challenge:
