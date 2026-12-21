@@ -8,7 +8,7 @@ import { PROJECTS } from '@/data/projects';
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Layers } from 'lucide-react';
 
 interface PageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 export function generateStaticParams() {
@@ -17,8 +17,9 @@ export function generateStaticParams() {
   }));
 }
 
-export function generateMetadata({ params }: PageProps): Metadata {
-  const project = PROJECTS.find((p) => p.id === params.id);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { id } = await params;
+  const project = PROJECTS.find((p) => p.id === id);
   if (!project) {
     return { title: 'Case Study Not Found' };
   }
@@ -31,8 +32,9 @@ export function generateMetadata({ params }: PageProps): Metadata {
   };
 }
 
-export default function ProjectDetailPage({ params }: PageProps) {
-  const project = PROJECTS.find((p) => p.id === params.id);
+export default async function ProjectDetailPage({ params }: PageProps) {
+  const { id } = await params;
+  const project = PROJECTS.find((p) => p.id === id);
 
   if (!project) {
     notFound();
